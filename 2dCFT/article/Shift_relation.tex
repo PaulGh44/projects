@@ -179,7 +179,7 @@
 \newcommand{\OP}[1]{{\green{OP: #1}}} % Olga
 \newcommand{\PG}[1]{{\purple{PG: #1}}} % Paul
 
-\title{Shift relations}
+\title{Shift relations / Liouville with $c\leq 1$}
 
 \author[a]{Panos Betzios\orcidlink{0000-0002-5350-9404},}
 \author[b]{Paul Ghiringhelli,}
@@ -266,7 +266,7 @@ We insert a bulk degenerate field. The degenerate fusion rules give
     \braket{V_{\braket{2,1}}(z,\bar{z})V_{P}(z_1,\bar{z_1})}
     &=\sum_{\epsilon = \pm} \frac{C_{P,P_{\braket{2,1}},P+\frac{\epsilon b }{2}}}{B(P+\frac{\epsilon b}{2})} U(P+\frac{\epsilon b}{2}|\sigma) \mathcal{G}^{(\epsilon)}(z,z_1)\\
     &=\frac{R(P_{\braket{2,1}};P_{\braket{3,1}}|\sigma)}{S_{P_{\braket{3,1}}}^{\sigma \sigma}} R(P;P_{\braket{3,1}}|\sigma)\mathcal{G}_{\braket{3,1}}(z,z_1)\\
-    &+\frac{R(P_{\braket{2,1}};P_{\braket{1,1}}|\sigma)}{S_{P_{\braket{1,1}}}^{\sigma \sigma}}R(P;P_{\braket{1,1}}|\sigma)\mathcal{G}_{\braket{1,1}}(z,z_1)\,.
+    &+\frac{R(P_{\braket{2,1}};P_{\braket{1,1}}|\sigma)}{S_{P_{\braket{1,1}}}^{\sigma \sigma}}U(P|\sigma)\mathcal{G}_{\braket{1,1}}(z,z_1)\,.
   \end{aligned}
 \end{equation}
 The first channel correspond to fusing the two bulk fields (``s-channel")together while the second one correspond to expanding the bulk field in terms of boundary operators. Similarly to the case of degenerate bulk four point conformal blocks, $\mathcal{G}^{\pm}$ can be expressed in terms of hypergeometric functions as they solve a second order BPZ equation. Following the FZZ paper https://arxiv.org/pdf/hep-th/0001012, we introduce the cross-ratio $\eta$ to be
@@ -319,11 +319,11 @@ We are now ready to derive the shift relation imposing crossing-symmetry~\eqref{
 After a bit of work, one derives
 \begin{equation}\label{eq:general_shift_relation}
   \begin{aligned}
-    &\frac{R(P_{\braket{2,1}};P_{\braket{1,1}}|\sigma)}{S_{P_{\braket{1,1}}}^{\sigma \sigma}}R(P;P_{\braket{1,1}}|\sigma) =\frac{C_{P,P_{\braket{2,1}},P+\frac{ b }{2}}}{B(P+\frac{b}{2})} U(P+\frac{b}{2}|\sigma)\frac{\Gamma(1-2bP)\Gamma(-1-2b^2)}{\Gamma(-b^2)\Gamma\left(-2b\left(P+\frac{b}{2}\right)\right)} \\
+    &\frac{R(P_{\braket{2,1}};P_{\braket{1,1}}|\sigma)}{S_{P_{\braket{1,1}}}^{\sigma \sigma}}U(P|\sigma) =\frac{C_{P,P_{\braket{2,1}},P+\frac{ b }{2}}}{B(P+\frac{b}{2})} U(P+\frac{b}{2}|\sigma)\frac{\Gamma(1-2bP)\Gamma(-1-2b^2)}{\Gamma(-b^2)\Gamma\left(-2b\left(P+\frac{b}{2}\right)\right)} \\
     &+ \frac{C_{P,P_{\braket{2,1}},P-\frac{ b }{2}}}{B(P-\frac{b}{2})} U(P-\frac{b}{2}|\sigma)\frac{\Gamma(1+2bP)\Gamma(-1-2b^2)}{\Gamma(-b^2)\Gamma\left(2b\left(P-\frac{b}{2}\right)\right)}\,.
   \end{aligned}
 \end{equation}
-\PG{This equation is normalization invariant both correct for spacelike and timelike upon replacing the correct structure constants! Observe that once we know the boundary to bulk CFT data and the bulk structure constants, this provide a shift relation for U}
+\PG{This equation is normalization invariant both correct for spacelike and timelike upon replacing the correct structure constants!}
 \paragraph{Translations to FZZ conventions}
 Recall $\alpha = \frac{Q}{2}+P$. We also introduce the quantity $\kappa(b) :=\frac{\Gamma(-1-2b^2)}{\Gamma(-b^2)} $. In the FZZ paper, we have the following identities derived
 \begin{equation}
@@ -365,6 +365,20 @@ When adding a boundary deformation, the CFT data should be expressed in terms of
 \end{equation}
 The reason is that the computation in the spacelike case was made using the help of Coulomb gas integrals which remembers the path-integral formulation.
 
+\paragraph{The problem with parity}
 
+The operators $V_P$ and $V_{-P}$ correspond to the same verma module. Thus, we expect a relation of the form 
+\begin{equation}
+  V_{-P} = \epsilon(P) V_P\,,
+\end{equation}
+which depends on the normalization of the operators. Then, from the previous relation, we obviously expect
+\begin{equation}
+  C_{-P,P_1,P_2} = \epsilon(P) C_{P,P_1,P_2}\,, \quad U(-P|\sigma) = \epsilon(P)U(P|\sigma)\,.
+\end{equation}
+So in particular
+\begin{equation}
+  \frac{C_{-P,P_1,P_2}}{C_{P,P_1,P_2}} = \epsilon(P) = \frac{U(-P|\sigma)}{U(P|\sigma)}\,.
+\end{equation}
+That is the ratios should have the same reflection properties. If a ration is even, the other should be even. This is not the case in our paper and hence it is at the very least super weird.
 \end{document}
 
