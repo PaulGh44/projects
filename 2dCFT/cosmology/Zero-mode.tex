@@ -1,0 +1,730 @@
+\documentclass[a4paper]{article}
+\pdfoutput=1
+\usepackage[utf8]{inputenc}
+\usepackage{jheppub}
+\usepackage{overpic}
+\usepackage{subcaption}
+\usepackage{fancybox}
+\usepackage{float}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amsbsy}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{bm}
+\usepackage{comment}
+\usepackage{epsfig}
+\usepackage{latexsym}
+\usepackage{pdflscape}
+\usepackage{color}
+\usepackage{stmaryrd}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+
+\tikzset{
+  mid arrow/.style={
+    postaction={
+      decorate,
+      decoration={
+        markings,
+        mark=at position 0.5 with {\arrow{Stealth[length=6pt,width=6pt]}}
+      }
+    }
+  }
+}
+
+\usepackage{cancel}
+\usepackage{xcolor}
+\usepackage{braket}
+\usepackage{empheq}
+\usepackage{graphicx} % Allows including images
+\usepackage{tikz-3dplot}
+% réglage de la vue 3D : élévation=20°, azimut=110°
+\tdplotsetmaincoords{20}{110}
+\usetikzlibrary{decorations.pathreplacing,calc}
+\usetikzlibrary{decorations.pathmorphing}
+
+\definecolor{blue5}{rgb}{0, 0, 0.66666}
+\definecolor{red4}{rgb}{0.8, 0, 0}
+\definecolor{navyblue}{rgb}{0, 0.2745, 0.67843}
+\definecolor{cornflowerblue}{rgb}{0.388235, 0.6941176, 0.898039}
+\definecolor{forestgreen}{rgb}{0.13, 0.55, 0.13}
+\usetikzlibrary{decorations.text,decorations.pathmorphing}
+
+%Removes Header------------------------------------
+\makeatletter
+\def\@fpheader{\relax}
+\makeatother
+
+
+
+\usepackage{orcidlink}
+
+%\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\pf}{pf}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sn}{sn}
+\DeclareMathOperator{\cn}{cn}
+\DeclareMathOperator{\dn}{dn}
+\DeclareMathOperator{\cd}{cd}
+\DeclareMathOperator{\Det}{Det}
+\DeclareMathOperator{\sech}{sech}
+% \DeclareMathOperator{\tr}{tr}
+
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eeq}{\end{eqnarray}}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\bq}{\begin{equation}}
+\newcommand{\eq}{\end{equation}}
+\newcommand{\unit}{1\!\!1}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\nn}{\nonumber}
+\newcommand{\no}{\nonumber}
+\def\tb{\tilde{\beta}}
+\newcommand{\mpl}{M_{\rm Pl}}
+\def\k{\kappa}
+
+\newcommand{\bto}{\bar{\tau}^{\textbf{I}}}
+\newcommand{\btt}{\bar{\tau}^{\textbf{II}}}
+
+
+
+
+%%% Other definitions
+
+
+\def\sp{\;\;\;,\;\;\;}
+\def\l{\lambda}
+%\def\z{\zeta}
+\def\lab{\label}
+\def\f{H}
+\def\La{\Lambda}
+\def\z{\zeta}
+\def\t{\tau}
+\def\e{\epsilon}
+\def\o{\omega}
+\def\le{\left}
+\def\ri{\right}
+\def\y{\psi}
+\def\half{\frac12}
+\def\q{\theta}
+\def\cO{{\cal O}}
+\def\m{\mu}
+\def\n{\nu}
+\def\td{\tilde}
+\def\d{\delta}
+\def\6{\partial}
+\def\de{\partial}
+\def\del{\nabla}
+\def\ls{\ell_s}
+\def\a{\alpha}
+\def\b{\beta}
+\def\lab{\label}
+\def\parl{\parallel}
+\def\tom{\tilde{\o}}
+\def\dA{\dot{A}}
+\def\dh{\dot{h}}
+\def\df{\dot{f}}
+\def\dX{\dot{X}}
+\def\bo{\bar{\o}}
+\def\r{x}
+\def\bo{b_0}
+\def\br{\bar{r}}
+\def\dx{\delta X^\parl}
+\def\dxy{\delta X^2}
+\def\dxz{\delta X^3}
+\def\ol{\overline}
+\def\GM#1{\textit{[GM: #1]}}
+\def\g{\gamma}
+\def\s{\sigma}
+\def\tr{{\rm Tr}}
+\def\eps{\epsilon}
+\def\fb{f}
+\def\rd{\rm d}
+\newcommand{\bom}[1]{\fboxsep2mm\fbox{
+           $ \displaystyle{ #1} $}}
+           
+           \newcommand{\rar}{\rightarrow}
+\newcommand{\bb}{\mathbb}
+\newcommand{\mc}{\mathcal}
+\newcommand{\im}{\mathrm{Im}}
+\newcommand{\re}{\mathrm{Re}}
+\newcommand{\mi}{\sqrt{|\mathcal{I}_4|}}
+
+
+\def\lab{\label}
+\def\le{\left}
+\def\ri{\right}
+\def\6{\partial}
+\def\eps{\epsilon}
+
+
+% Color definitions
+\newcommand{\red}[1]{{\color{red} #1 \color{black}}}
+\newcommand{\blue}[1]{{\color{blue} #1 \color{black}}}
+\newcommand{\green}[1]{{\color{green} #1 \color{black}}}
+\newcommand{\yellow}[1]{{\color{yellow} #1 \color{black}}}
+\newcommand{\purple}[1]{{\color{purple} #1 \color{black}}}
+
+
+% Comment Abbreviations
+\newcommand{\IT}[1]{{\red{IG: #1}}} %Ioannis
+\newcommand{\PB}[1]{{\blue{PB: #1}}} % Panos
+\newcommand{\OP}[1]{{\green{OP: #1}}} % Olga
+\newcommand{\PG}[1]{{\purple{PG: #1}}} % Paul
+
+\title{Liouville theory: games with the zero-mode}
+
+\author[a]{Panos Betzios\orcidlink{0000-0002-5350-9404},}
+\author[b]{Paul Ghiringhelli,}
+\author[b]{Olga Papadoulaki\orcidlink{0000-0001-5302-2930}}
+\affiliation[a]{\href{https://www.ugent.be/we/physics-astronomy/en}{Department of Physics and Astronomy},
+Ghent University, \\ Krijgslaan, 281-S9, 9000 Gent, Belgium}
+\affiliation[b]{\href{https://www.cpht.polytechnique.fr/?q=en}{CPHT, CNRS, École polytechnique, Institut Polytechnique de Paris},  91120 Palaiseau, France}
+
+\emailAdd{panos.betzios@ugent.be}
+\emailAdd{paul.ghiringhelli@polytechnique.edu}
+\emailAdd{olga.papadoulaki@polytechnique.edu}
+
+
+
+
+
+\abstract{...}
+
+\keywords{...}
+
+
+\begin{document}
+\maketitle
+\flushbottom
+
+Cite: \cite{Despontin:2026lvh,Anninos:2025fer,Anninos:2024iwf,Anninos:2021ene,Harlow_2011,Usciati_2026,Fredenhagen:2003ut,strominger2002openstringcreationsbranes,Gutperle_2003,Schomerus:2003vv,Betzios:2026zxj}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Notations}
+We use the following notations
+\begin{equation}
+  \begin{aligned}
+    \Delta_P &= \frac{c_L-1}{24} - P^2 = \frac{Q^2}{4} - P^2 = \frac{Q^2}{4} + p^2 = \alpha (Q-\alpha)\,,\\
+    c_L &= 1 + 6Q^2,\, P = ip,\, Q = b + b^{-1},\, \alpha = \frac{Q}{2} + P\,.
+  \end{aligned}
+\end{equation}
+\paragraph{Spacelike case $c\geq 25$.}
+The closed string spectrum of Spacelike Liouville is defined as
+\begin{equation}
+  \mathcal{H}_{\rm spacelike} = \frac{1}{2}\int^{\oplus}_{i \mathbb{R}} \frac{\rm{d}P}{i}\, \mathcal{V}_P \otimes \bar{\mathcal{V}}_P = \frac{1}{2}\int^{\oplus}_{\mathbb{R}} \rm{d}p\,\mathcal{V}_p \otimes \bar{\mathcal{V}}_p \,,
+\end{equation}
+where $\mathcal{V}_{P}$ denotes the Verma module of highest weight $\Delta_P$. The CFT data is given by~\cite{Betzios:2026zxj}
+\begin{equation}\label{eq:Normalizations_spacelike}
+\begin{aligned}
+    \braket{V_P(0)V_{P'}(1)} &= \frac{\delta(P-P')+\delta(P+P')}{\rho_0^{(b)}(P)}\,, \quad \rho_0^{(b)}(P) = - 4\sqrt{2}\sin(2\pi P /b)\sin(2\pi P b)\,,\\
+    \braket{V_{P_1}(0)V_{P_2}(1)V_{P_3}(\infty)} &= C_0^{(b)}(P_1,P_2,P_3) = \frac{\Gamma_b(2Q)}{\sqrt{2}\Gamma_b(Q)^3}\frac{\prod_{\pm \pm \pm}\Gamma_b\left(\frac{Q}{2}\pm P_1 \pm P_2 \pm P_3\right)}{\prod \Gamma_b(Q \pm 2 P_k)}\,,\\
+    \braket{\Psi^{\sigma_1 \sigma_2}_P(0)\Psi^{\sigma_2 \sigma_1}_{P'}(1)} &= S_0(P;P_{\sigma_1},P_{\sigma_2}) = \frac{\delta(P-P')+\delta(P+P')}{\rho_0^{(b)}(P)C_0^{(b)}(P,P_{\sigma_1},P_{\sigma_2})} = \frac{1}{2}\frac{\delta(P-P')+\delta(P+P')}{\mathbb{F}^{(b)}_{\mathbb{I}, P} 
+    \begin{bmatrix}
+     P_{\sigma_1} & P_{\sigma_2} \\
+     P_{\sigma_1} & P_{\sigma_2}
+     \end{bmatrix}}\,,\\
+    \braket{\Psi^{\sigma_1 \sigma_2}_{P_1}(0)\Psi^{\sigma_2 \sigma_3}_{P_2}(1)\Psi^{\sigma_3 \sigma_1}_{P_3}(\infty)} &= 2 S_0(P_3;P_{\sigma_1},P_{\sigma_3})\mathbb{F}^{(b)}_{P_{\sigma_2}, P_3} 
+    \begin{bmatrix}
+     P_2 & P_1 \\
+     P_{\sigma_3} & P_{\sigma_1}
+     \end{bmatrix} = \frac{\mathbb{F}^{(b)}_{P_{\sigma_2}, P_3} 
+    \begin{bmatrix}
+     P_2 & P_1 \\
+     P_{\sigma_3} & P_{\sigma_1}
+     \end{bmatrix}}{\mathbb{F}^{(b)}_{\mathbb{I}, P_3} 
+    \begin{bmatrix}
+     P_{\sigma_1} & P_{\sigma_3} \\
+     P_{\sigma_1} & P_{\sigma_3}
+     \end{bmatrix}}\,,\\
+     \braket{\Psi^{\sigma \sigma}_{P_1}(1)V_{P_2}(z = 2i)} &= R_0(P_2;P_1|P_{\sigma}) = \frac{2\mathbb{S}^{(b)}_{P_{\sigma},P_2}[P_1]}{\rho_0^{(b)}(P_2)}\,,\\
+     \braket{V_{P}(z = 2i)} &= R_0^{(\rm 1-pt)}(P|P_{\sigma}) = 2\sqrt{2}\frac{\cos(4\pi P_{\sigma} P)}{\rho_0^{(b)}(P)} = \frac{2\mathbb{S}^{(b)}_{P_{\sigma},P}[\mathbb{I}]}{\rho_0^{(b)}(P)}\,.
+\end{aligned}
+\end{equation}
+The contour of integration for the zero-mode is simply $\mathcal{C}_{\phi_0} = \mathbb{R}$.
+
+\section{Analysis of the zero-mode}
+Start with Liouville theory on a Riemann surface with genus $h$ with a $n$ connected components of theboundary. 
+\begin{equation}
+  \mathcal{S}_{L}=\frac{1}{4\pi}\int d^2x \sqrt{\hat{g}}\left(\hat{g}^{\mu \nu} \partial_\mu \phi \partial_\nu \phi +Q \hat{\mathcal{R}}\phi+4\pi\mu e^{2b\phi}\right)+ \sum_i \frac{1}{2\pi} \int_{\partial \mathcal{M}_i} \sqrt{\hat{h}_i}\left(Q K_i \phi + 2\pi \mu^{(i)}_b e^{b\phi}\right)\,.
+\end{equation}
+\subsection{Partition function and contour}
+The partition function is correspondingly
+\begin{equation}
+  \mathcal{Z}_L(\mu,\mu_b^{(i)}) = \int [D\phi] e^{-\mathcal{S}^{(\hat{g}_h)}_{L}}\,,
+\end{equation}
+where the measure $D\phi$ is the flat measure on the fiducial background $\hat{g}_h$. We truncate the theory to the zero mode writting $\phi(x) = \phi_0$. The function integral becomes a simple integral over the zero mode $\phi_0$ and reads simply
+\begin{equation}
+  \mathcal{Z}_L(\mu,\mu_b^{(i)}) = \int_{\mathcal{C}_{\phi_0}} \rm{d} \phi_0 \exp(-Q \chi_h \phi_0 - \mu v e^{2b \phi_0} - \sum_i \ell_i \mu_b^{(i)}e^{b \phi_0})\,.
+\end{equation}
+Here $\chi_h = 2-2h-n$ is the Euler characteristic of the Riemann surface with $n$ boundaries, $v$ is the volume of the Riemann surface and $\ell_i$ are the lengths of the boundaries. $\mathcal{C}_{\phi_0}$ is the contour of integration which is left unspecified for the moment.
+\paragraph{Genus 0 without boundaries = the sphere} At genus $0$ and without boundaries, if we take the fiducial metric to be the round metric on the sphere with area $v=4\pi$, the partition function reads
+\begin{equation}
+  \mathcal{Z}_L(\mu) = \int_{\mathcal{C}_{\phi_0}} \rm{d} \phi_0 \exp\left(-2 Q \phi_0 - 4\pi \mu  e^{2b \phi_0}\right)\,.
+\end{equation}
+Set $x =4\pi \mu e^{2b \phi_0}$, the integral becomes the standard representation of the Gamma function expect for the contour of integration $\mathcal{C}_x$ which is left unspecified at this stage.
+\begin{equation}
+  \mathcal{Z}_L(\mu) = \frac{(4 \pi mu)}{2b} \int_{\mathcal{C}_{x}} \rm{d} x \, x^{-\frac{Q}{b}-1} e^{-x}\,.
+\end{equation}
+\paragraph{Genus 0 with one boundary = the disk.} At genus $0$ with one boundary, we pick the fiducial metric to be the round metric on the unit disk with area $v=\pi$ and perimeter $\ell = 2\pi$. The partition function reads
+\begin{equation}
+  \mathcal{Z}_L(\mu,\mu_b) = \int_{\mathcal{C}_{\phi_0}} \rm{d} \phi_0  \exp\left(-Q \phi_0 -\pi \mu e^{2 b \phi_0}-2 \pi \mu_b e^{b \phi_0}\right)\,.
+\end{equation}
+Using the coordinate change $\tilde{x} = e^{b \phi_0}$, the integral becomes
+\begin{equation}
+  \mathcal{Z}_L(\mu,\mu_b) = \frac{1}{b} \int_{\mathcal{C}_{\tilde{x}}} \rm{d} \tilde{x} \, \tilde{x}^{-\frac{Q}{b}-1} e^{-2\pi \mu_b \tilde{x}-\pi \mu  \tilde{t}^2}\,.
+\end{equation}
+In such a case, we recognize the integral representation of the parabolic cyinder function (except again for the contour).
+\paragraph{Genus 0 with two boundaries = the annulus.} At genus $0$ with two boundaries, we pick the fiducial metric to be the round metric on the annulus with unit height and radius $\beta$ of the transverse circle such that its area and boundary lengths are $v =2 \pi \beta = \ell_i$. The partition function reads
+\begin{equation}
+  \mathcal{Z}_L(\mu,\mu_b^{(i)}) = \int_{\mathcal{C}_{\phi_0}} \rm{d} \phi_0  \exp\left(- 2\pi \beta\mu e^{2 b \phi_0} - 2\pi \beta(\mu_b^{(1)}+\mu_b^{(2)}) e^{b \phi_0}\right)\,.
+\end{equation}
+With the same change of variable $\tilde{x} = e^{b \phi_0}$, the integral becomes
+\begin{equation}
+  \mathcal{Z}_L(\mu,\mu_b^{(i)}) = \frac{1}{b} \int_{\mathcal{C}_{\tilde{x}}} \rm{d} \tilde{x} \, \tilde{x}^{-1} e^{-2\pi \beta(\mu_b^{(1)}+\mu_b^{(2)}) \tilde{x}-2\pi \beta \mu \tilde{x}^2}\,.
+\end{equation}
+Note that in such a case, the integrand is independent of $Q$ and $b$. This is because the Euler charactistic is zero. Here again, we recognize the integral representation of the parabolic cylinder function with order parameter $0$. 
+
+In the $\beta\to \infty$ limit, we can apply the saddle point approximation. The (complex) saddle points are parametrized by an integer $n \in \mathbb{Z}$ and satisfy
+\begin{equation}
+  b \phi_{\star, n} = \begin{cases}
+  \log \left(\frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \mu}\right) + (2n+1) \pi i\,, \quad \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \mu} >0 \\
+  \log \left(-\frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \mu}\right) + 2n \pi i\,, \quad \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \mu} < 0 \,.
+  \end{cases}
+\end{equation}
+In particular, observe that if the contour is the real line and if all the cosmological constants are positive, no saddle will contribute! Nevertheless, we might need the asymptotic expansion of the contribution of a single saddle to $\mathcal{Z}_L(\mu,\mu_b^{(i)})$ in the timelike case which is 
+\begin{equation}\label{eq:one-saddle}
+  \mathcal{Z}^{\text{one saddle}}_L \underset{\beta \to \infty}{\sim}   \sqrt{\frac{2 \mu}{b^2\beta\left(\mu_b^{(1)}+\mu_b^{(2)}\right)^2}} \exp\left(\frac{\pi \beta \left(\mu_b^{(1)}+ \mu_b^{(2)}\right)^2}{2 \mu}\right)\,.
+\end{equation}
+This expression has to be compared to the character of a highest weight representation of the Virasoro algebra. We introduce the quantity $t = \pi \beta$. The Virasoro character reads
+\begin{equation}
+  \chi_P(t) := \rm{Tr}_{\mathcal{R}_P}\left[\exp\left[{-2\pi t}\left(L_0 - \frac{c}{24}\right)\right]\right] = \exp\left(2\pi t\left(P^2 + \frac{1}{24}\right)\right)\sum_{N=0}^{\infty} \pi(N) \exp(-2\pi t N) = \frac{\exp\left(2\pi t P^2\right)}{\eta(it)}\,,
+\end{equation}
+where $\eta$ is the Dedeking eta function which is related to the generating function of the partition number $\pi(N)$
+\begin{equation}
+  \sum_{N=0}^{\infty} \pi(N) \exp(-2\pi t N) = \frac{\exp(-\frac{\pi t}{12})}{\eta(it)}\,.
+\end{equation}
+From Cardy's open-closed string duality condition, we expect the large-$\beta$ asymptotics of the annulus partition function to be governed by the lowest conformal dimensions in the open-string spectrum.
+\paragraph{The spacelike case: the standard case} In general, The partition function between two FZZT boundary conditions labelled by $P_1,P_2$ in the closed-string channel reads
+\begin{equation}
+  Z_L^{P_1,P_2} = \frac{1}{2}\int_{i \mathbb{R}} \frac{\rm{d}P}{i} R_0(P|P_1)R_0(P|P_2)\rho_0^{(b)}(P)\chi_P(1/t)\,.
+\end{equation}
+With the spacelike CFT data~\eqref{eq:Normalizations_spacelike}, this can be put in the form
+\begin{equation}
+  Z_L^{P_1,P_2} = \sqrt{2} \int_{0}^{+\infty} \rm{d}p \frac{\cosh(4 \pi P_1 p)\cosh(4\pi P_2 p)}{\sinh(2\pi p b)\sinh\left(\frac{2\pi p}{b}\right)} \chi_{ip}(1/t)\,.
+\end{equation}
+This expression is formal since there is an obvious divergence at $p=0$. To avoid any divergences, we will compute differences of partition function as advocated in~\cite{teschner2000remarksliouvilletheoryboundary}
+\begin{equation}\label{eq:spacelike_two_FZZT}
+   \Delta Z_L^{P_1,P_2} = \sqrt{2} \int_{0}^{+\infty} \rm{d}p \frac{\cosh(4 \pi P_1 p)\cosh(4\pi P_2 p) - \cosh^2(4\pi P_0 p)}{\sinh(2\pi p b)\sinh\left(\frac{2\pi p}{b}\right)} \chi_{ip}(1/t)\,.
+\end{equation}
+In addition, we also have the FZZT relation relating the Cardy label for the boundary primary states $P_i$
+\begin{equation}
+  \cos(2\pi b P_i) = \frac{\mu_b^{(i)}}{\sqrt{\mu}}\sqrt{\sin(\pi b^2)}\,.
+\end{equation}
+We then use the modular $S$-matrix to relate this to the open-string channel
+\begin{equation}
+  \chi_{ip}(1/t) = \int_{-\infty}^{\infty} \rm{d}p' \,\mathbb{S}_{ip,ip'}[\mathbb{I}] \chi_{ip'}(t) = 2\sqrt{2}\int_{0}^{\infty} \rm{d}p' \cos(4\pi p p') \chi_{ip'}(t)\,.
+\end{equation}
+In the large $p$ limit, the behavior of the integrand is controlled by $\exp\left[-4\pi\left(\frac{Q}{2}-|\Re(P_1)|-|\Re(P_2)|\right)\right]$ and is absolutely convergent if $|\Re(P_1)|+|\Re(P_2)|<\frac{Q}{2}$. We focus on this case first for which the open-string spectrum is continuous. We can exchange the order of integration to obtain
+the open-string expansion~\cite{zamolodchikov2001liouvillefieldtheorypseudosphere,teschner2000remarksliouvilletheoryboundary}
+\begin{equation}
+  \Delta Z_L^{P_1,P_2} = \int^{\infty}_{0} \rm{d}p' \chi_{i p'}\left(t\right) \Delta \rho_{P_1,P_2}(p')\,,
+\end{equation}
+where $\rho_{P_1,P_2}(p')$ is the density of states
+\begin{equation}
+    \Delta \rho_{P_1,P_2}(p') = 4 \int_{0}^{+\infty} \frac{\cosh(4\pi P_1 p)\cosh(4\pi P_2 p) - \cosh^2(4\pi P_0p)}{\sinh(2\pi p b)\sinh\left(\frac{2\pi p}{b}\right)}\cos(4\pi p p')\rm{d}p\,.
+\end{equation}
+We first consider the $b\to0$ limit at fixed bulk and boundary cosmological constants and fixed modulus. As we shall see, this particular limit allows us to recover the constant-mode integral from the conformal bootstrap. From the FZZT relation, we have the expansion of the boundary momenta
+\begin{equation}\label{eq:branch_expansion}
+  P_i = \frac{1}{4b} - \frac{\mu_b^{(i)}}{2\sqrt{\pi \mu}} + \mathcal{O}(b^2)\,.
+\end{equation}
+Note that crucially, in such a case $P_i \in \mathbb{R}$! In such a limit, we find the density of states to be given at lowest order by 
+\begin{equation}
+\begin{aligned}
+    \Delta \rho_{P_1,P_2} &\underset{b \to 0}{\sim} \int_{0}^{+ \infty} \frac{\rm{d}p \cos(4\pi p p')}{\pi p b} \left(e^{-2p \sqrt{\frac{\pi}{\mu}}(\mu_b^{(1)}+ \mu_b^{(2)})} - e^{-4p \sqrt{\frac{\pi}{\mu}}\mu_b^{(0)}}\right)\\
+    &= \frac{1}{2\pi b}\log\left(\frac{(2\mu_b^{(0)})^2 + 4\pi \mu p'^2}{(\mu_b^{(1)} +\mu_b^{(2)})^2 + 4\pi \mu p'^2}\right)\,.
+\end{aligned}
+\end{equation}
+In the second line, it was important that the cosmological constants were positive. Interestingly, this presents a logarithmic branch point at $p' = \pm i\frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2\sqrt{\pi \mu}} \Rightarrow P \pm \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2\sqrt{\pi \mu}}$. The branch point appears because the poles in the annulus partition function due to the spectral density zeroes condense.
+
+We now come back to the closed-string expansion and set $b \to 0$ finding
+\begin{equation}\label{eq:closed_string_expansion_standard_case}
+\begin{aligned}
+    \Delta Z_L^{P_1,P_2} &\underset{b \to 0}{\sim} \frac{1}{\sqrt{t}\eta(it)}\int_{0}^{+\infty}\frac{e^{-\frac{2\pi p^2}{t}}}{2\sqrt{2}\times \pi p b}\left(e^{-2p \sqrt{\frac{\pi}{\mu}}(\mu_b^{(1)}+ \mu_b^{(2)})} - e^{-4p \sqrt{\frac{\pi}{\mu}}\mu_b^{(0)}}\right) \rm{d}p \\
+     &\underset{b \to 0}{\sim} \int_{0}^{+\infty}\frac{\chi_{ip}\left(1/t\right)}{2\sqrt{2}\times \pi p b}\left(e^{-2p \sqrt{\frac{\pi}{\mu}}(\mu_b^{(1)}+ \mu_b^{(2)})} - e^{-4p \sqrt{\frac{\pi}{\mu}}\mu_b^{(0)}}\right) \rm{d}p 
+\end{aligned}
+\end{equation}
+This ressembles the expression of the zero-mode integral
+\begin{equation}
+  \Delta\mathcal{Z}^{\text{zero-mode}}_L(\mu,\mu_b^{(i)}) = \int_{\mathcal{C}_{\phi_0} = \mathbb{R}} \rm{d} \phi_0  \exp\left(- 2\pi \beta\mu e^{2 b \phi_0}\right)\left[\exp \left(- 2\pi \beta(\mu_b^{(1)}+\mu_b^{(2)}) e^{b \phi_0}\right) - \exp \left(- 4\pi \beta\mu_b^{(0)} e^{b \phi_0}\right)\right]\,.
+\end{equation}
+In fact, after a change of variable, it seems that one can identify the flowing closed-momentum $p$ with the Liouville potential $p = t \sqrt{\frac{\mu}{\pi}}e^{b \phi_0}$. Precisely, one obtains
+\begin{equation}
+   \, \Delta Z_L^{P_1,P_2} \underset{b \to 0}{\sim} \frac{\Delta\mathcal{Z}^{\text{zero-mode}}_L(\mu,\mu_b^{(i)})}{2 \sqrt{2}\eta(i / t) \pi}\,.
+\end{equation}
+
+\paragraph{Open-string minisuperspace/the standard case}
+We can provide an alternative understanding of the relation between the zero-mode partition function and the conformal bootstrap result by considering the minisuperspace truncation in the open-string channel. In this channel, the Euclidean time coordinate is $\tau\sim\tau+2\pi\beta$, whereas the spatial coordinate is $\sigma\in[0,1]$.
+
+Instead of truncating the Liouville field to its constant mode, $\phi(\sigma,\tau)=\phi_0$, we now retain the dynamics of the spatially constant mode by writing $\phi(\sigma,\tau)=\phi_0(\tau)$.
+The Liouville action reduces to
+\begin{equation}
+  S_L^{\text{mini}}
+  =
+  \int_0^{2\pi\beta}\mathrm{d}\tau
+  \left[
+    \frac{1}{4\pi}
+    \left(\frac{\mathrm{d}\phi_0}{\mathrm{d}\tau}\right)^2
+    +\mu e^{2b\phi_0}
+    +(\mu_b^{(1)}+\mu_b^{(2)})e^{b\phi_0}
+  \right]\,.
+\end{equation}
+Introducing the canonical momentum $\Pi_0$ conjugate to $\phi_0$, the corresponding dimensionless open-string Hamiltonian, neglecting for the moment the Casimir energy, is given by
+\begin{equation}
+  H_{\text{open}}^{\text{mini}}
+  =
+  \Pi_0^2
+  +\frac{\mu}{\pi}e^{2b\phi_0}
+  +\frac{\mu_b^{(1)}+\mu_b^{(2)}}{\pi}e^{b\phi_0}\,.
+\end{equation}
+Recall that we have defined the dimensionless open-string Hamiltonian such that the evolution operator is $e^{-2\pi t H_{\text{open}}}$, with $t=\pi\beta$. Upon canonical quantization, $\Pi_0\to-i\partial_{\phi_0}$, and introducing the rescaled Liouville field $\varphi_0=b\phi_0$, we obtain
+\begin{equation}
+  H_{\text{open}}^{\text{mini}}
+  =
+  -b^2\frac{\partial^2}{\partial\varphi_0^2}
+  +\frac{\mu}{\pi}e^{2\varphi_0}
+  +\frac{\mu_b^{(1)}+\mu_b^{(2)}}{\pi}e^{\varphi_0}\,.
+\end{equation}
+We thus see that $b$ plays the role of an effective Planck constant in the minisuperspace quantum mechanics. In particular, the $b\to0$ limit at fixed bulk and boundary cosmological constants corresponds to the semiclassical limit of this quantum mechanical system. The relative minisuperspace partition function is defined as
+\begin{equation}
+  \Delta Z_{L,\text{open}}^{\text{mini}}(t)
+  :=
+  \mathrm{Tr}\left[
+    e^{-2\pi t H_{\text{open}}^{\text{mini}}(\mu_b^{(1)},\mu_b^{(2)})}
+    -
+    e^{-2\pi t H_{\text{open}}^{\text{mini}}(\mu_b^{(0)},\mu_b^{(0)})}
+  \right]\,.
+\end{equation}
+At leading order in the semiclassical expansion, the relative thermal trace is given by the corresponding phase-space integral,
+\begin{equation}
+  \begin{aligned}
+    \Delta Z_{L,\text{open}}^{\text{mini}}(t)
+    \underset{b\to0}{\sim}
+    &\int_{\mathbb{R}^2}
+    \frac{\mathrm{d}\phi_0\,\mathrm{d}\Pi_0}{2\pi}
+    e^{-2\pi t\Pi_0^2-2t\mu e^{2b\phi_0}}
+    \\
+    &\times
+    \left[
+      e^{-2t(\mu_b^{(1)}+\mu_b^{(2)})e^{b\phi_0}}
+      -
+      e^{-4t\mu_b^{(0)}e^{b\phi_0}}
+    \right]\,.
+  \end{aligned}
+\end{equation}
+The integral over the canonical momentum is Gaussian and gives
+\begin{equation}
+  \int_{\mathbb{R}}\frac{\mathrm{d}\Pi_0}{2\pi}
+  e^{-2\pi t\Pi_0^2}
+  =
+  \frac{1}{2\pi\sqrt{2t}}\,.
+\end{equation}
+Recalling that $t=\pi\beta$, we recognize the remaining integral over $\phi_0$ as precisely the relative zero-mode partition function. We therefore obtain
+\begin{equation}
+    \Delta Z_{L,\text{open}}^{\text{mini}}(t)
+    \underset{b\to0}{\sim}
+    \frac{
+      \Delta\mathcal{Z}_L^{\text{zero-mode}}
+      (\mu,\mu_b^{(i)})
+    }{2\pi\sqrt{2t}}\,.
+\end{equation}
+The additional factor of $t^{-1/2}$ with respect to the constant-mode partition function originates from the integration over the momentum conjugate to the Liouville zero mode. Note that the zero-mode result can be retrieved by inserting a $\delta\left(\frac{\Pi_0}{2\pi}\right)$ inside the integrand. This is expected since the zero-mode truncation means that there is no-momentum inflow along the open-string.
+
+On the other hand, from the conformal bootstrap calculation, we have obtained
+\begin{equation}
+  \Delta Z_L^{P_1,P_2}(t)
+  \underset{b\to0}{\sim}
+  \frac{
+    \Delta\mathcal{Z}_L^{\text{zero-mode}}
+    (\mu,\mu_b^{(i)})
+  }{2\sqrt{2}\pi\eta(i/t)}\,.
+\end{equation}
+Using the modular transformation of the Dedekind eta function, $\eta(i/t)=\sqrt{t}\eta(it)$, we can rewrite this expression as
+\begin{equation}
+  \Delta Z_L^{P_1,P_2}(t)
+  \underset{b\to0}{\sim}
+  \frac{
+    \Delta\mathcal{Z}_L^{\text{zero-mode}}
+    (\mu,\mu_b^{(i)})
+  }{2\pi\sqrt{2t}\eta(it)}\,.
+\end{equation}
+Comparing the two expressions, we finally obtain
+\begin{equation}
+    \Delta Z_{L,\text{open}}^{\text{mini}}(t)
+    \underset{b\to0}{\sim}
+    \eta(it)\Delta Z_L^{P_1,P_2}(t)\,.
+\end{equation}
+Remarkably, the semiclassical limit of the open-string minisuperspace partition function reproduces the semiclassical limit of the conformal bootstrap result, once the contribution of the Virasoro descendants and the Casimir energy has been removed. This provides a Hamiltonian understanding of the relation between the constant-mode integral and the conformal bootstrap
+partition function.
+
+\paragraph{Remarks.}
+\begin{itemize}
+  \item In the spacelike physical regime considered here, the integration contour for the constant mode is $\mathcal{C}_{\phi_0}=\mathbb{R}$. Although the individual partition functions are divergent, their difference is convergent on this contour. For positive boundary cosmological constants, the complex saddles do not contribute to the real-contour integral.
+\end{itemize}
+
+
+\paragraph{The spacelike case: special case.}
+In this case, the convergence bound is not satisfied and we cannot exchange the order of integration a priori in order to transform the closed-string expansion into
+the open-string trace. The trick is to use the holomorphicity of the integrand in the modular relation between the characters to deform the integration contour. Using the fact that the Virasoro character is even in
+$p'$, we obtain
+\begin{equation}
+  \begin{aligned}
+    \chi_{ip}(1/t)
+    &= 2\sqrt{2}\int_0^\infty \mathrm{d}p'\,
+    \cos(4\pi pp')\chi_{ip'}(t)\\
+    &= \sqrt{2}\int_{\mathbb{R}}\mathrm{d}p'\,
+    e^{4i\pi pp'}\chi_{ip'}(t)\\
+    &= \sqrt{2}\int_{\mathbb{R}+i\epsilon}
+    \mathrm{d}p'\,
+    e^{4i\pi pp'}\chi_{ip'}(t)\,,
+    \qquad \forall \epsilon>0\,.
+  \end{aligned}
+\end{equation}
+The last equality follows from the holomorphicity of the integrand and its Gaussian decay at infinity. Choosing $\epsilon$ sufficiently large makes the $p$ integral absolutely convergent, since the deformation of the contour introduces an additional exponential suppression $e^{-4\pi p\epsilon}$. More precisely, it is sufficient to require
+\begin{equation}
+  \epsilon >
+  \max\left\{
+    0,\,
+    |\mathrm{Re}P_1|+|\mathrm{Re}P_2|-\frac{Q}{2},
+    \,2|\mathrm{Re}P_0|-\frac{Q}{2}
+  \right\}\,.
+\end{equation}
+We can therefore exchange the order of integration, yielding
+\begin{equation}
+  \Delta Z_{L, \text{special}}^{P_1,P_2}=
+  \int_{\mathbb{R}+i\epsilon}\mathrm{d}p'\,
+  \chi_{ip'}(t)
+  \Delta\widehat{\rho}_{P_1,P_2}(p')\,,
+\end{equation}
+where we have introduced
+\begin{equation}
+  \Delta\widehat{\rho}_{P_1,P_2}(p')
+  =
+  2\int_0^\infty \mathrm{d}p\,
+  \frac{
+    \cosh(4\pi P_1p)\cosh(4\pi P_2p)
+    -\cosh^2(4\pi P_0p)
+  }{
+    \sinh(2\pi pb)\sinh(2\pi p/b)
+  }
+  e^{4i\pi pp'}\,.
+\end{equation}
+To exhibit the pole structure of the density of state, we can use a series formula obtained by expanding the inverse spectral density. This yields
+\begin{equation}
+  \Delta \hat{\rho}_{P_1,P_2} (p') = \frac{1}{2\pi i}\sum_{e_1 = \pm, e_2 = \pm} \sum_{m,n \geq 0}\left[\frac{1}{p^{e_1,e_2}_{n,m} - p'} - \frac{1}{p^{e_1,e_2}_{n,m;0} - p'}\right]\,,
+\end{equation}
+with $p^{e_1,e_2}_{n,m} = i e_1 P_1 + i e_2 P_2 - i \left(\frac{Q}{2} + n b +\frac{m}{b}\right)$. The sum has to be restricted to values such that $\epsilon > \Im(p^{e_1,e_2}_{n,m})>0$ as we choose $\epsilon >0$. After this, we can deform the contour back to the original imaginary axis but the price to pay are the poles located at $p^{e_1,e_2}_{n,m}$ with residues $1/2\pi i$. Hence,
+one obtains in this case the open channel decomposition
+  \begin{equation}
+  \Delta Z_{L, \text{special}}^{P_1,P_2} = \int^{\infty}_{0} \rm{d}p' \chi_{i p'}\left(t\right) \Delta \rho_{P_1,P_2}(p') + \sum_{e_1 = \pm, e_2 = \pm} \sum_{m,n \geq 0} \Delta \chi_{i p^{e_1,e_2}_{n,m}}(t)\,,
+\end{equation}
+revealing a discrete set of open states. The discreteness of the sum incites to interpret such contributions as sum of $ZZ-FZZT$ branes with special momenta given by $p^{e_1,e_2}_{n,m}$. Precisely,
+\begin{equation}
+  \Delta Z_{L, \text{special}}^{P_1,P_2} = \Delta Z_{L}^{P_1,P_2} + \sum_{e_1 = \pm, e_2 = \pm} \sum_{m,n \geq 0} \Delta Z_{L}^{ZZ (1,1),\,FZZT(i p^{e_1,e_2}_{n,m})}\,.
+\end{equation}
+What is the counter part of this from the minisuperspace/zero-mode perspective? To answer this, we look at the $b \to 0$ limit again. Using the branch expansion ~\eqref{eq:branch_expansion}, one obtains $P_i >0$ and thus only $e_1 = + = e_2$ can contribute. In addition, we also obtain
+\begin{equation}
+  p^{+,+}_{n,m} = - i\left[\frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \sqrt{\pi \mu}} + \frac{m}{b}+\left(n+\frac{1}{2}\right)b + \mathcal{O}(b^2)\right]\,.
+\end{equation}
+Only the $m=0$ term can contribute provided $\Re\left(\frac{\mu_b^{(1)}+\mu_b^{(2)}}{2\sqrt{\pi \mu}}\right)<0$. We thus consider the case $\mu_b^{(1)}+ \mu_b^{(2)}<0$. We discard the contribution from the reference from the time being. We can write the discrete part of the annulus partition function as an integral in the $b \to 0$ limit. The terms contributing to the sum are those for which 
+\begin{equation}
+  n < N_{\rm disc} := -\frac{\mu_b^{(1)}+\mu_b^{(2)}}{2\sqrt{\pi \mu}}\,.
+\end{equation}
+We introduce
+\begin{equation}
+  p_n:= - i\left[N_{\rm disc} + \left(n+\frac{1}{2}\right)b\right]\,.
+\end{equation}
+We rewrite the Riemann sum as an integral finding in the $b \to 0 $ limit
+\begin{equation}
+  \sum_{n=0}^{N_{\rm disc}} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)} \underset{b \to 0}{\sim} \frac{1}{b}\int_{0}^{N_{\rm disc}}\rm{d} P \chi_P(t)\,.
+\end{equation}
+We then map it back to the closed channel using the modular $S$ matrix and integrate over $P$ finding
+\begin{equation}
+\begin{aligned}
+    \sum_{n=0}^{N_{\rm disc}} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)} &\underset{b \to 0}{\sim} \frac{1}{\sqrt{2}\pi b}\int_{0}^{\infty} \chi_{i p'}(1/t)\sinh(4 \pi N_{\rm disc}p') \frac{\rm{d}p'}{p'} \\ 
+    &= \frac{1}{\sqrt{2t}\pi b \eta(it)}\int_{0}^{\infty} \exp(-2\pi p'^2 / t)\sinh(4 \pi N_{\rm disc}p') \frac{\rm{d}p'}{p'}\,.
+\end{aligned}
+\end{equation}
+We now would like to map this result to a zero-mode integral. In the previous standard case, this map was easily obtained because in the integrand of~\eqref{eq:spacelike_two_FZZT}, the boundary labels $P_1,P_2$ inside the $\cosh$ were large in the $b \to 0$ such that the damped branch of the $\cosh$ was negligible~\eqref{eq:closed_string_expansion_standard_case}. In the present case, we cannot do this because $N_{\rm disc}$ is abirtrary. Instead, we expand the $\sinh$, regulate each integral involving an exp at $0$ with a regulator $\epsilon>0$ and subsequently taking $\epsilon \to 0$, one finds
+\begin{equation}
+\begin{aligned}
+    \sum_{n=0}^{N_{\rm disc}} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)} &\underset{b \to 0}{\sim} \frac{1}{2\sqrt{2t}\pi b \eta(it)} \text{PV}_{0}\left[\frac{\exp\left(-2 \pi p^2 /t - 2 \sqrt{\pi} \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{\sqrt{\mu}}p\right)}{p}\right]\\
+    &= \frac{1}{2\sqrt{2t}\pi b \eta(it)}\int_{\mathbb{R}+ i0} \frac{\exp\left(-2 \pi p^2 /t - 2 \sqrt{\pi} \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{\sqrt{\mu}}p\right)}{p} \rm{d}p + \frac{i \pi}{2\sqrt{2t}\pi b \eta(it)}\,.
+\end{aligned}
+\end{equation}
+The first term is associated to the zero-mode integral on the annulus providing we identify $p = t \sqrt{\frac{\mu}{\pi}}e^{b \phi_0}$ and the two boundary cosmological constants $\mu_b^{(1)},\,\mu_b^{(2)}$. In addition, the contour for the zero-mode $\phi_0$ is then a $U$-shaped contour and consists in three portions. Interestingly, in the $b \to 0$ limit, we can relate the character with the Saddle computed in~\eqref{eq:one-saddle}. Indeed,
+\begin{equation}
+  \mathcal{Z}^{\rm one-saddle}_L \underset{b \to 0}{\sim} \frac{\chi_{i p_n}(t)\eta(it)}{b\sqrt{2t}N_{\rm disc}}\,, \quad \forall n \geq0\,.
+\end{equation}
+\paragraph{Remarks.}
+\begin{itemize}
+  \item In changing coordinate from $\phi_0$ to $t$ or $\tilde{t}$, one has to pick a branch of the logarithm. We shall therefore require that the contour of integration $\mathcal{C}_{\tilde{t}}$ is such that the integrand is single valued. Choosing the principal branch of the logarithm, this requires that the contour $\mathcal{C}_{\tilde{t}}$ does not cross the lines of negative $\tilde{t}$. For the genus $0$, the contour in $t$ should not cross the lines of negative $t/4\pi \mu$.
+  \item In the spacelike case, $b\in (0,1]$, $Q/b$ is positive and the integrand is singular at $0$ for the sphere and the disk (and also for the annulus). In the timelike case, $b =i \hat{b}$ with $\hat{b} \in (0,1]$ so that $Q/b$ is negative. Therefore, the integrand is not singular for the sphere and the disk (but it stays singular for the annulus). This is an indication that the annulus has something special. In a sense, the annulus partition function is not sensitive to the value of the central charge in minisuperspace!
+\end{itemize}
+As we shall discuss next, the contour of integration is related to the spectrum which should be constructed as a subspace of the space of functions solving the Schrodinger equation.
+
+\subsection{Minisuperspace spectrum}
+\paragraph{Closed string states on the cylinder.}
+We first consider the canonical quantization of Liouville theory on the cylinder. The Lagrangian reads
+\begin{equation}
+  L_{\rm cyl} = \frac{1}{4\pi}\int_0^{2\pi} \mathrm{d}\sigma
+  \left((\partial_t\phi)^2-(\partial_\sigma\phi)^2
+  -4\pi\mu e^{2b\phi}\right)\,.
+\end{equation}
+The momentum density conjugate to the Liouville field is given by
+\begin{equation}
+  \Pi_\phi(t,\sigma)=\frac{1}{2\pi}\partial_t\phi(t,\sigma)\,,
+\end{equation}
+and the equation of motion reads
+\begin{equation}
+  (\partial_t^2-\partial_\sigma^2)\phi=-4\pi\mu b e^{2b\phi}\,.
+\end{equation}
+Canonical quantization amounts to imposing the equal-time commutation relations
+\begin{equation}
+  [\phi(t,\sigma),\Pi_\phi(t,\sigma')]=i\delta_{2\pi}(\sigma-\sigma')\,,
+\end{equation}
+We decompose the Liouville field and its conjugate momentum into their respective zero and nonzero Fourier modes as
+\begin{equation}
+\begin{aligned}
+  \phi(t,\sigma)&=\phi_0(t)+i\sum_{n\neq 0}\frac{1}{n}
+  \left(a_n(t)e^{-in\sigma}+b_n(t)e^{in\sigma}\right)\,,\\
+  2\pi\Pi_\phi(t,\sigma)&=\pi_{\phi_0}(t)+\sum_{n\neq 0}
+  \left(a_n(t)e^{-in\sigma}+b_n(t)e^{in\sigma}\right)\,.
+\end{aligned}
+\end{equation}
+The two sets of oscillators are adapted to the left and right-moving sectors of the theory in the asymptotically free region where the potential vanishes. In the interacting theory, however, they are time-dependent Heisenberg operators whose dynamics are coupled through the Liouville potential. The canonical commutation relations become
+\begin{equation}
+\begin{aligned}
+  [\phi_0,\pi_{\phi_0}]&=i\,,\\
+  [a_n,a_m]&=\frac{n}{2}\delta_{n+m,0}\,,\\
+  [b_n,b_m]&=\frac{n}{2}\delta_{n+m,0}\,,\\
+  [a_n,b_m]&=0\,,
+\end{aligned}
+\end{equation}
+with all mixed commutators between the zero and nonzero modes vanishing. The Hamiltonian is then given by
+\begin{equation}
+  H_{\rm cyl}=\frac{1}{4\pi}\int_0^{2\pi}\mathrm{d}\sigma
+  \left(4\pi^2\Pi_\phi^2+(\partial_\sigma\phi)^2
+  +4\pi\mu[e^{2b\phi}]_{\rm r}\right)\,,
+\end{equation}
+where $[\cdot]_{\rm r}$ denotes the renormalization of the exponential operator. Substituting the mode expansion and normal ordering the quadratic oscillator contribution, we obtain
+\begin{equation}
+  H_{\rm cyl}=\frac{\pi_{\phi_0}^2}{2}
+  +2\sum_{n>0}(a_{-n}a_n+b_{-n}b_n)
+  +\mu\int_0^{2\pi}\mathrm{d}\sigma\,[e^{2b\phi(t,\sigma)}]_{\rm r}
+  +E_{\rm vac}\,.
+\end{equation}
+Here $E_{\rm vac}$ is the zero-point energy associated with the nonzero modes. In the minisuperspace approximation, we neglect oscillator excitations as well as their coupling to the zero mode in the Liouville interaction, while retaining their zero-point energy. This amounts to the replacement
+\begin{equation}
+  \mu\int_0^{2\pi}\mathrm{d}\sigma\,[e^{2b\phi(t,\sigma)}]_{\rm r}
+  \longrightarrow 2\pi\mu e^{2b\phi_0(t)}\,.
+\end{equation}
+Upon quantizing the zero mode according to $\pi_{\phi_0}\to-i\partial_{\phi_0}$, the minisuperspace Hamiltonian becomes
+\begin{equation}
+  H_{\rm cyl}^{\rm mini}=\frac{1}{2}\left(-\frac{\partial^2}{\partial\phi_0^2}
+  +4\pi\mu e^{2b\phi_0}\right)+E_{\rm vac}\,.
+\end{equation}
+The corresponding Schr\"odinger equation reads
+\begin{equation}
+  \frac{1}{2}\left(-\frac{\partial^2}{\partial\phi_0^2}
+  +4\pi\mu e^{2b\phi_0}\right)\psi_p(\phi_0)
+  =(E_{\rm cyl}-E_{\rm vac})\psi_p(\phi_0)\,.
+\end{equation}
+In the region where the potential is vanishing, the energy is purely kinetic. Introducing the Liouville momentum as $E_{\rm cyl} - E_{\rm vac} := 2p^2$, we obtain
+\begin{equation}\label{eq:Schrodinger_operator}
+  \frac{1}{2}\left(-\frac{\partial^2 }{\partial \phi_0 ^2} + 2\pi \mu e^{2b \phi_0}\right) \psi_{p}(\phi_0) = 2p^2 \psi_{p}(\phi_0)\,.
+\end{equation}
+This equation should reproduce the primary state condition
+\begin{equation}
+  \left(L_0^{\rm plane} + \bar{L}_0^{\rm plane}\right) \ket{\Psi_{P}} \otimes \ket{\bar{\Psi}_{P}} = 2\Delta_P \ket{\Psi_{P}} \otimes \ket{\bar{\Psi}_{P}}\,,
+\end{equation}
+Because of the Schwarzian anomaly in passing from the plane to the cylinder, the energy on the cylinder is shifted by a casimir energy contribution $E_{\rm cyl} = E_{\rm plane} - \frac{c_L}{12} = 2\Delta_P - \frac{c_L}{12} = 2p^2 - \frac{1}{12}$. Hence, we see that the zero-point energy is $E_{\rm vac} = - \frac{1}{12}$. The differential operator~\eqref{eq:Schrodinger_operator} alone does not have a spectrum; one needs the space of functions on which it acts, which in one dimension means: the configuration space, and the conditions at its ends. This is where the distinction between spacelike and timelike differs.
+\paragraph{The spacelike case.} In this case, $b\in(0,1]$ and the space where the direction $\phi_0 \in \mathbb{R}$ defines a Strum-Liouville problem where the potential acts as a wall (sometimes refer to as the Liouville wall). This is thus natural to solve the Strum-Liouville equation on $L^2(\phi_0 \in \mathbb{R}, \rm{d}\phi_0)$. The Hamiltonian is essentially self-adjoint and the eigenvalues are restricted to $2p^2 \geq 0 \Rightarrow p \in \mathbb{R}$. The requirement that the wavefunctions decay in the strong-coupling region $\phi_0\to+\infty$ selects a unique generalized eigenfunction, up to normalization, for each positive Liouville momentum $p$. The spectrum is thus of spectral multiplicity one and the wave functions are given by
+\begin{equation}
+  \Psi_p(\phi_0) \propto K_{\frac{2ip}{b}}\left(\frac{2\sqrt{\pi\mu}}{b}e^{b \phi_0}\right)\,, \quad p \in \mathbb{R}\,.
+\end{equation}
+Importantly, note that $K_{\nu} = K_{-\nu}$. The closed string spectrum given by minisuperspace spacelike Liouville is thus naturally defined as 
+\begin{equation}
+  \mathcal{H}_{\rm mini} = \frac{1}{2}\int_{\mathbb{R}}^{\oplus} \rm{d}p \ket{\Psi_{p}} \otimes \ket{\bar{\Psi}_{p}} \,.
+\end{equation}
+Comparing this to the postulated spectrum of spacelike Liouville theory, we see that the minisuperspace truncation projects the Verma modules onto their highest weight state. This is in agreement with the fact that we neglected oscillator excitations which would have generated the tower of states associated to each Verma module. For a generic descendant, its conformal dimension is $\Delta_P + N$ where $\Delta_P$ behaving as $\frac{1}{b^2}$. Roughly, the projection on the highest weight is thus a $b\to 0$ limit and this is one argument that justifies that minisuperspace should provide accurate results in such a case. It is convenient to match our bootstrap normalization for the two-point function. We thus define
+\begin{equation}
+  \Psi_P(\phi_0) = \frac{1}{\sqrt{b} \pi} \sqrt{\frac{-i\sqrt{2}P}{\sin(2\pi P b)}} K_{\frac{2P}{b}}\left(\frac{2\sqrt{\pi\mu}}{b}e^{b \phi_0}\right)\,.
+\end{equation}
+Using a Kontorevich-Lebedev delta-function identity, it yields
+\begin{equation}
+  \int_{\mathbb{R}} \Psi_P(\phi_0) \Psi_{P'}(\phi_0) = \frac{\delta(P-P')+\delta(P+P')}{\rho^{(b)}_{0}(P)}\,, \quad P \in i\mathbb{R}\,.
+\end{equation}
+\paragraph{The timelike case.} In this case, $b=i\hat{b}$ with $\hat{b}\in (0,1]$. It is convenient to introduce $\chi = -i \phi_0$ such that the Strum-Liouville problem becomes in those variables
+\begin{equation}
+    \frac{1}{2}\left(-\frac{\partial^2}{\partial\chi_0^2}
+  -4\pi\mu e^{2b\chi_0}\right)\psi_p(\chi_0)
+  =-2p^2\psi_p(\chi_0)\,.
+\end{equation}
+A natural proposal for the $\chi_0$ direction is $\chi_0 \in \mathbb{R}$. This would describe a Schr\"odinger equation in a potential which is unbounded from below. Note that the corresponding differential operator on the space of test functions on $\chi_0 \in \mathbb{R}$ would be symmetric for the $L^2$ inner product and consequently $-2p^2 \in \mathbb{R}$. Hence, there is no reason anymore for an eigenvalue to be bounded from below and the $p$ space has no reason to be $\mathbb{R}$ as long as $p^2 \in \mathbb{R}$. In addition, there is no natural boundary condition to impose for the solutions. The situation is similar to the Wheeler-De-Witt equation in minisuperspace higher dimensional Einstein-gravity models for which the potential is unbounded from below. The problem is thus ill-defined with regard to these aspects. \PG{I need to go through the mathematical litterature at some point.}
+
+\section{Boundary states: Ishibashi states vs Cardy states}
+We first introduce Virasoro primary states. Highest-weight representations of the Virasoro algebra are generated from states $\ket{V_P}$ satisfying
+\begin{equation}
+  L_0 \ket{V_P} = \Delta_P \ket{V_P}, 
+  \qquad 
+  L_n \ket{V_P} = 0 \quad (n>0),
+  \qquad 
+  \Delta_P = \frac{Q^2}{4}-P^2 .
+\end{equation}
+We do not impose any normalization condition on the states $\ket{V_P}$.
+
+On a conformal representative of a manifold with boundary, preserving one copy of the conformal symmetry requires the absence of momentum flow through the boundary,
+\begin{equation}
+  n_\mu T^{\mu\nu}=0 .
+\end{equation}
+At the quantum level, this condition translates into the gluing condition
+\begin{equation}
+  \left(L_n-\bar L_{-n}\right)\ket{B}=0,
+  \qquad n\in \mathbb{Z},
+\end{equation}
+where the boundary state $\ket{B}$ is viewed as a closed-string state.
+
+For each Virasoro representation generated by a primary state $\ket{V_P}$, there exists an Ishibashi state, denoted by $\ket{P}$, which solves the gluing condition. It can be written formally as
+\begin{equation}
+  \ket{P}
+  =
+  \sum_{N\geq 0}
+  \sum_{I,J\in \mathcal{P}_N}
+  \left(S^{(N)}\right)^{-1}_{IJ}
+  L_{-I}\ket{V_P}
+  \otimes
+  \overline{L_{-J}\ket{V_P}} ,
+\end{equation}
+where $\mathcal{P}_N$ denotes the set of partitions of the level $N$, 
+$L_{-I}=L_{-i_1}\cdots L_{-i_k}$ for $I=(i_1,\ldots,i_k)$ with $\sum_a i_a=N$, and $S^{(N)}$ is the Shapovalov matrix of Virasoro descendants at level $N$.
+In general, physical boundary states also called Cardy states need not to be Ishibashi states. Physical boundary states $\ket{s_1},\,\ket{s_2}$ satisfy the open/close string duality Cardy condition. Let an annulus of unit width for which the circle has length $\beta$. Then
+\begin{equation}
+\begin{aligned}
+  Z_{s_1\,s_2}(\beta) &= \rm{Tr}_{\mathcal{H}_{\rm open}}[e^{-\beta H_{s_1\,s_2}}] = \sum_{h} n^{s_1\,s_2}_h \chi_h(\beta) \\
+                &= \bra{s_1} e^{-H/\beta} \ket{s_2}\,.
+\end{aligned}
+\end{equation}
+This condition should be understood as determining $n_{h}^{s_1\,s_2}$.
+
+\bibliographystyle{JHEP}
+\bibliography{biblio}
+
+\end{document}
+

@@ -1,3 +1,5 @@
+"""Integrate the Riccati equation on the complex contour (Appendix E)."""
+
 from dataclasses import dataclass, field
 import numpy as np
 from scipy.integrate import cumulative_simpson, solve_ivp
@@ -5,7 +7,7 @@ from scipy.integrate import cumulative_simpson, solve_ivp
 from Model import Model, ContourSegment
 
 
-DEFAULT_MODE_FUNCTION_N_VALUES = [2, 3, 5, 15, 20]
+DEFAULT_MODE_FUNCTION_N_VALUES = [2, 3, 5, 15]
 
 
 @dataclass
@@ -43,6 +45,8 @@ class Solveur:
         method: str = "DOP853",
         mode_function_n_values: list[int] | None = None,
     ):
+        if N_eval < 3:
+            raise ValueError("N_eval must be at least 3.")
         self.model = model
         self.N_eval = N_eval
         self.rtol = rtol
@@ -88,7 +92,7 @@ class Solveur:
             chi_n(x) = chi_n(x_f)
                        exp[-i int_x^{x_f} W_n/a^3 (dt/dx') dx'].
 
-        This is the contour version of eq. (B.30).  The numerical evolution
+        This follows from the definition of W_n in Eq. (3.15).  The numerical evolution
         ends at a large but finite t_final, where we set chi_n(t_final)=1.
         The omitted tail to +infinity is exponentially small for the values
         used in main.py.
@@ -125,10 +129,11 @@ class Solveur:
             )
 
             integrand = W_values * dt_dx_values / a_values**3
-            integral_from_start = cumulative_simpson(
-                integrand,
-                x=x_values,
-                initial=0.0,
+            # Integrate real and imaginary parts separately for compatibility
+            # with SciPy versions that cast complex inputs to real.
+            integral_from_start = (
+                cumulative_simpson(integrand.real, x=x_values, initial=0.0)
+                + 1j * cumulative_simpson(integrand.imag, x=x_values, initial=0.0)
             )
             integral_to_end = integral_from_start[-1] - integral_from_start
 
@@ -150,10 +155,16 @@ class Solveur:
         t_final: float,
     ) -> ModeSolution:
 
-        segments = self.model.contour(
-            delta=delta,
-            t_final=t_final,
-        )
+        """Solve to t_final; t_final=0 stops at the nucleation surface."""
+        if n < 1 or int(n) != n:
+            raise ValueError("n must be a positive integer.")
+        if not np.isfinite(t_final) or t_final < 0:
+            raise ValueError("t_final must be finite and nonnegative.")
+        if not (0 < delta < 1):
+            raise ValueError("delta must satisfy 0 < delta < 1.")
+        segments = self.model.contour(delta=delta, t_final=t_final)
+        if t_final == 0:
+            segments = segments[:-1]  # The last segment is Lorentzian.
 
         W_initial = complex(
             self.model.initial_W(n, delta)
@@ -214,7 +225,7 @@ class Solveur:
             W_initial = sol.y[0, -1]
 
         chi_numerical = None
-        if n in self.mode_function_n_values:
+        if t_final > 0 and n in self.mode_function_n_values:
             chi_numerical = self._reconstruct_mode_along_contour(
                 segment_solutions=solutions,
                 contour_segments=segments,

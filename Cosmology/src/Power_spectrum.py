@@ -1,4 +1,4 @@
-# Power_spectrum.py
+"""Power spectrum of the inhomogeneous probe scalar, Eqs. (3.17) and (3.19)."""
 
 from dataclasses import dataclass
 import numpy as np
@@ -23,8 +23,8 @@ class PowerSpectrum:
 
         if n == 1:
             raise ValueError(
-                "The n = 1 homogeneous mode might be singular "
-                "for a massless scalar field."
+                "The n = 1 homogeneous mode is treated separately "
+                "in Section 3.4 of the paper."
             )
 
         W_final = solution.W_final

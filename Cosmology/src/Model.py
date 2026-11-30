@@ -1,3 +1,5 @@
+"""Analytic no-boundary and wineglass backgrounds (Section 2), and mode estimates."""
+
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Callable
@@ -89,6 +91,10 @@ class NoBoundaryModel(Model):
     H: float
     model_name = "No-boundary"
 
+    def __post_init__(self):
+        if not np.isfinite(self.H) or self.H <= 0:
+            raise ValueError("H must be finite and positive.")
+
     @property
     def tau_SP(self) -> float:
         return -np.pi / (2.0 * self.H)
@@ -173,7 +179,7 @@ class NoBoundaryModel(Model):
         n: int,
         tau: float
     ) -> complex:
-        # Analytic continuation t = -i tau of eq. (3.38).
+        # Analytic continuation t = -i tau of Eq. (3.39).
         # The explicit complex cast is important for even n, for which
         # half-integer powers of the negative denominator occur.
         s = np.asarray(np.sin(self.H * tau), dtype=complex)
@@ -189,7 +195,7 @@ class NoBoundaryModel(Model):
         n: int,
         t: float
     ) -> complex:
-        # Eq. (3.38), normalized so that chi_n(t -> +infinity) = 1.
+        # Eq. (3.39), normalized so that chi_n(t -> +infinity) = 1.
         s = np.asarray(1j * np.sinh(self.H * t), dtype=complex)
         chi = (
             (1.0 + s)**((n - 1) / 2)
@@ -208,16 +214,15 @@ class WineglassModel(Model):
 
     def __post_init__(self):
 
-        if self.H_II <= 0:
+        if not np.isfinite(self.H_II) or self.H_II <= 0:
             raise ValueError("H_II must be positive.")
 
-        if self.rho_rad <= 0:
+        if not np.isfinite(self.rho_rad) or self.rho_rad <= 0:
             raise ValueError(
                 "rho_rad must be positive for H^2 = 3/(16 rho_rad)."
             )
 
         rho_min = 1.0 / (8.0 * self.H_II**2)
-        rho_max = 3.0 / (16.0 * self.H_II**2)
 
         if self.rho_rad <= rho_min:
             raise ValueError(
@@ -225,11 +230,9 @@ class WineglassModel(Model):
                 f"rho_rad > 1/(8 H_II^2) = {rho_min}."
             )
 
-        # if self.rho_rad >= rho_max:
-        #     raise ValueError(
-        #         f"Wineglass solution requires "
-        #         f"rho_rad < 3/(16 H_II^2) = {rho_max}."
-        #     )
+        # The physical range also requires 16 rho_rad H_II^2 < 3 (2.23).
+        # We deliberately do not enforce that upper bound, because Appendix A
+        # formally extrapolates the same scale-factor ansatz beyond it.
 
     # =========================================================
     # Model parameters derived from H_II and rho_rad
@@ -483,7 +486,7 @@ class WineglassModel(Model):
         return a_initial**3 * R_initial
 
     def _conformal_times(self) -> tuple[float, float]:
-        """Return the Euclidean and Lorentzian pieces of eta_infinity, eq. (B.27)."""
+        """Return the Euclidean and Lorentzian pieces of eta_infinity, Eq. (3.44)."""
 
         # Euclidean region I:
         # y = 2 H_I (tau - tau_min), followed by exp(y) = s^2.
@@ -523,7 +526,11 @@ class WineglassModel(Model):
         self,
         n: int
     ) -> tuple[float, float, float, complex, complex, complex]:
-        """Constants entering eqs. (B.14), (B.17), (B.20), and (B.26)."""
+        """Leading flat-asymptotic WKB normalization for the Figure 7 estimate.
+
+        The internal N_n here multiplies the sum of exponentials, rather
+        than cosh, and uses the flat asymptotic dS basis (D.27).
+        """
 
         k_n = np.sqrt(Model.k2(n))
         eta_E, eta_L = self._conformal_times()
@@ -544,33 +551,30 @@ class WineglassModel(Model):
 
         return k_n, theta_E, theta_L, N_n, A_plus, A_minus
 
-    def Analytic_power_spectrum(
-        self,
-        n: int,
-        t_final: float
-    ) -> float:
+    def analytic_spectrum_ratio(self, n: float | np.ndarray) -> float | np.ndarray:
+        """Late-time WG/BD ratio from Eq. (3.64), at leading algebraic order.
 
-        eta_E, eta_L = self._conformal_times()
-        eta_infty = eta_E + 1j * eta_L
+        Higher-order and exponentially suppressed terms are omitted. Real n > 1
+        is allowed to draw the analytic curve; physical harmonics are integers.
+        """
+        n = np.asarray(n, dtype=float)
+        if np.any(~np.isfinite(n)) or np.any(n <= 1):
+            raise ValueError("The analytic estimate requires finite n > 1.")
+        _, eta_L = self._conformal_times()
+        k_n = np.sqrt(self.k2(n))
+        a0_squared = self.scale_factor_lorentzian(0.0)**2
+        delta_4 = 4.0 * (self.H**2 - self.H_II**2)
+        correction = (
+            self.H**2 * self.rho_rad / 2.0
+            + a0_squared * delta_4 / 16.0 * np.cos(2.0 * k_n * eta_L)
+        ) / n**4
+        ratio = 1.0 - correction
+        return float(ratio) if ratio.ndim == 0 else ratio
 
-        # k_n^2 = n^2 - 1. Eq. (B.29) contains k_n^3 and
-        # Re[coth(k_n eta_infty)].
-        k_n = np.sqrt(Model.k2(n))
-        coth = 1.0 / np.tanh(k_n * eta_infty)
-
-        return (
-            self.H**2
-            / (2.0 * n*(n**2 -1))
-            / np.real(coth)
-            * (
-                1.0
-                + k_n**2
-                / (
-                    self.scale_factor_lorentzian(t_final)
-                    * self.H
-                )**2
-            )
-        )
+    def Analytic_power_spectrum(self, n: int, t_final: float) -> float:
+        """Late-time algebraic estimate (3.64); t_final is unused."""
+        bd = self.H**2 / (2.0 * n * (n**2 - 1))
+        return bd * self.analytic_spectrum_ratio(n)
 
     def _eta_E_to_tau_scalar(self, tau: float) -> float:
         """Euclidean conformal time int_{-infinity}^tau d tau'/a(tau')."""
@@ -633,21 +637,15 @@ class WineglassModel(Model):
         n: int,
         tau: float
     ) -> complex:
-        """Asymptotic EAdS estimate: first line of eq. (B.31)."""
+        """Asymptotic EAdS estimate (Appendix D.1)."""
 
         tau_array = np.asarray(tau, dtype=float)
-        if np.any(tau_array > self.tau_min):
-            # The formula can be evaluated beyond the asymptotic region, but
-            # its controlled domain is the EAdS side.  Do not forbid such an
-            # evaluation here because it is useful for displaying the overlap.
-            pass
-
         k_n, _, _, N_n, _, _ = self._wkb_matching_constants(n)
         a = self._scale_factor_euclidean_values(tau_array)
         z_E = k_n / (self.H_I * a)
 
         # z[e^z(1-1/z)+e^-z(1+1/z)] = 2(z cosh z-sinh z).
-        # The prefactor is H_I/k_n from matching to (B.10).
+        # The prefactor follows from leading-order WKB matching.
         chi = (
             N_n
             * self.H_I
@@ -663,7 +661,7 @@ class WineglassModel(Model):
         tau: float,
         eta_E: float | np.ndarray | None = None,
     ) -> complex:
-        """Central Euclidean WKB estimate from (B.10)/(B.31).
+        """Central Euclidean WKB estimate (Appendix D.1).
 
         eta_E denotes int_{-infinity}^tau d tau'/a(tau').
         Passing it explicitly is useful when evaluating the mode on a grid.
@@ -694,13 +692,9 @@ class WineglassModel(Model):
         t: float,
         eta_L_to_infinity: float | np.ndarray | None = None,
     ) -> complex:
-        """Central Lorentzian WKB estimate from (B.16)-(B.20).
+        """Central Lorentzian WKB estimate (D.21)-(D.24).
 
-        The phase convention used here is
-            chi_WKB,+/- = a^{-1} exp[+/- i k_n int_t^infinity dt'/a].
-        With this convention (B.18) and the coefficients (B.20) are mutually
-        consistent.  Equivalently, the integration limits in the printed
-        version of (B.16) should be t -> infinity.
+        The phase is +/- k_n times the conformal-time tail to infinity.
         """
 
         t_array = np.asarray(t, dtype=float)
@@ -730,7 +724,7 @@ class WineglassModel(Model):
         n: int,
         t: float
     ) -> complex:
-        """Asymptotic-dS estimate: last line of eq. (B.31)."""
+        """Leading flat-asymptotic dS estimate, based on (D.27)."""
 
         t_array = np.asarray(t, dtype=float)
         if np.any(t_array < 0.0):
@@ -747,15 +741,7 @@ class WineglassModel(Model):
 
     @property
     def tau_WKB_start(self) -> float:
-        """Heuristic start of the central Euclidean WKB region.
-
-        The EAdS approximation requires H_I tau << -1.  For the diagnostic
-        mode-function plots we therefore switch to the central WKB estimate
-        once tau reaches -1/H_I.  The extra min prevents the asymptotic EAdS
-        formula from being used inside Euclidean region II if parameters are
-        such that -1/H_I lies to the right of tau_min.
-        """
-
+        """Heuristic plotting switch for Figure 7, not a formal overlap criterion."""
         return min(-2 / self.H_I, self.tau_min)
 
     @property
@@ -768,16 +754,9 @@ class WineglassModel(Model):
         n: int,
         tau: float
     ) -> complex:
-        """Piecewise analytic estimate on the Euclidean branch.
+        """Piecewise EAdS/WKB estimate for Figure 7.
 
-        We use the asymptotic EAdS solution for tau < tau_WKB_start and the
-        central WKB expression of (B.31) from tau_WKB_start up to the
-        Euclidean/Lorentzian junction.  Since tau is negative, the criterion
-        corresponding to |H_I tau| < 1 is tau > -1/H_I.
-
-        This time-domain split is intended for displaying the four analytic
-        regions of Appendix B.  It is a heuristic visualization choice; the
-        formal overlap conditions remain 1 << z_E << k_n.
+        The plotting switch is heuristic; the formal overlap condition is (3.50).
         """
 
         tau_array = np.asarray(tau, dtype=float)
@@ -805,16 +784,10 @@ class WineglassModel(Model):
         n: int,
         t: float
     ) -> complex:
-        """Piecewise analytic estimate on the Lorentzian branch.
+        """Piecewise WKB/dS estimate for Figure 7.
 
-        The central Lorentzian WKB expression of (B.31) is used from t=0
-        through t=1/H.  No extra N_n multiplies this expression: the
-        coefficients A_{n,+/-} already contain N_n through (B.20).  For
-        t>1/H we use the asymptotic-dS expression in the last line of (B.31).
-
-        As on the Euclidean side, the switch at H t = 1 is a transparent
-        plotting prescription rather than a replacement for the formal
-        overlap condition 1 << z_L << k_n.
+        The switch at H t = 2 is a plotting prescription, not a formal
+        overlap criterion. The coefficients A_plus/minus include normalization.
         """
 
         t_array = np.asarray(t, dtype=float)
