@@ -20,6 +20,7 @@
 \usepackage{color}
 \usepackage{stmaryrd}
 \usepackage{tikz}
+\usepackage{mathrsfs}
 \usetikzlibrary{arrows.meta,decorations.markings}
 
 \tikzset{
@@ -250,6 +251,26 @@ where $\mathcal{V}_{P}$ denotes the Verma module of highest weight $\Delta_P$. T
 \end{equation}
 The contour of integration for the zero-mode is simply $\mathcal{C}_{\phi_0} = \mathbb{R}$.
 
+\paragraph{Timelike case $c\leq 1$.} We denote $\hat{b} := i b \in (0,1]$. The closed string spectrum of Timelike Liouville is defined as
+\begin{equation}
+  \mathcal{H}_{\rm spacelike} = \int^{\oplus}_{i \mathbb{R} + \epsilon} \frac{\rm{d}P}{i}\, \mathcal{V}_P \otimes \bar{\mathcal{V}}_P = \int^{\oplus}_{\mathbb{R} - i \epsilon} \rm{d}p\,\mathcal{V}_p \otimes \bar{\mathcal{V}}_p \,,
+\end{equation}
+where $\mathcal{V}_{P}$ denotes the Verma module of highest weight $\Delta_P$. The CFT data is given by~\cite{Betzios:2026zxj}
+\begin{equation}\label{eq:Normalizations_timelike}
+\begin{aligned}
+    \braket{V_{\hat{P}}(0)V_{\hat{P}'}(1)} &= 2 \rho_0^{(\hat{b})}(\hat{P})\frac{\delta(\hat{P}-\hat{P}')+\delta(\hat{P}+\hat{P}')}{\hat{P}^2}\,,\\
+    \braket{V_{\hat{P}_1}(0)V_{\hat{P}_2}(1)V_{\hat{P}_3}(\infty)} &= \hat{C}_0^{(\hat{b})}(\hat{P}_1,\hat{P}_2,\hat{P}_3) = \frac{1}{C_0^{(\hat{b})}(i\hat{P}_1,i\hat{P}_2,i\hat{P}_3)}\,,\\
+    \braket{\Psi^{\sigma_1 \sigma_2}_{\hat{P}}(0)\Psi^{\sigma_2 \sigma_1}_{\hat{P}'}(1)} &= \left(\delta(\hat{P}-\hat{P}')+\delta(\hat{P}+\hat{P}')\right)\hat{S}_0(\hat{P};\hat{P}_{\sigma_1},\hat{P}_{\sigma_2}) \\
+    &= \frac{\left(\delta(\hat{P}-\hat{P}')+\delta(\hat{P}+\hat{P}')\right)\rho_0^{(\hat{b})}(i \hat{P}_{\sigma_1}) \rho_0^{(\hat{b})}(i \hat{P}_{\sigma_2}) C_0^{(\hat{b})}(i\hat{P},i\hat{P}_{\sigma_1},i\hat{P}_{\sigma_2})}{\sqrt{2}\hat{P}_{\sigma_1}\hat{P}_{\sigma_2}\hat{P}}\,,\\
+    \braket{\Psi^{\sigma_1 \sigma_2}_{\hat{P}_1}(0)\Psi^{\sigma_2 \sigma_3}_{\hat{P}_2}(1)\Psi^{\sigma_3 \sigma_1}_{\hat{P}_3}(\infty)} &= S_0(\hat{P}_3;\hat{P}_{\sigma_1},\hat{P}_{\sigma_3})\mathscr{R}\mathbb{F}^{(\hat{b})}_{\hat{P}_{\sigma_2}, \hat{P}_3} 
+    \begin{bmatrix}
+     \hat{P}_2 & \hat{P}_1 \\
+     \hat{P}_{\sigma_3} & \hat{P}_{\sigma_1}
+     \end{bmatrix}\,,\\
+     \braket{\Psi^{\sigma \sigma}_{\hat{P}_1}(1)V_{\hat{P}_2}(z = 2i)} &= R_0(\hat{P}_2;\hat{P}_1|\hat{P}_{\sigma}) = \sqrt{2}\frac{\mathscr{R}\mathbb{S}^{(\hat{b})}_{\hat{P}_{\sigma},\hat{P}_2}[\hat{P}_1]}{\hat{P}_2}\,,\\
+     \braket{V_{\hat{P}}(z = 2i)} &= R_0^{(\rm 1-pt)}(\hat{P}|\hat{P}_{\sigma}) = 4\frac{\cos(4\pi \hat{P}_{\sigma} \hat{P})}{\hat{P}}\,.
+    \end{aligned}
+  \end{equation}
 \section{Analysis of the zero-mode}
 Start with Liouville theory on a Riemann surface with genus $h$ with a $n$ connected components of theboundary. 
 \begin{equation}
@@ -282,7 +303,7 @@ Using the coordinate change $\tilde{x} = e^{b \phi_0}$, the integral becomes
   \mathcal{Z}_L(\mu,\mu_b) = \frac{1}{b} \int_{\mathcal{C}_{\tilde{x}}} \rm{d} \tilde{x} \, \tilde{x}^{-\frac{Q}{b}-1} e^{-2\pi \mu_b \tilde{x}-\pi \mu  \tilde{x}^2}\,.
 \end{equation}
 In such a case, we recognize the integral representation of the parabolic cyinder function (except again for the contour).
-\paragraph{Genus 0 with two boundaries = the annulus.} At genus $0$ with two boundaries, we pick the fiducial metric to be the round metric on the annulus with unit height and radius $\beta$ of the transverse circle such that its area and boundary lengths are $v =2 \pi \beta = \ell_i$. The partition function reads
+\subsubsection{Genus 0 with two boundaries = the annulus.} At genus $0$ with two boundaries, we pick the fiducial metric to be the round metric on the annulus with unit height and radius $\beta$ of the transverse circle such that its area and boundary lengths are $v =2 \pi \beta = \ell_i$. The partition function reads
 \begin{equation}
   \mathcal{Z}_L(\mu,\mu_b^{(i)}) = \int_{\mathcal{C}_{\phi_0}} \rm{d} \phi_0  \exp\left(- 2\pi \beta\mu e^{2 b \phi_0} - 2\pi \beta(\mu_b^{(1)}+\mu_b^{(2)}) e^{b \phi_0}\right)\,.
 \end{equation}
@@ -292,6 +313,7 @@ With the same change of variable $\tilde{x} = e^{b \phi_0}$, the integral become
 \end{equation}
 Note that in such a case, the integrand is independent of $Q$ and $b$. This is because the Euler charactistic is zero. Here again, we recognize the integral representation of the parabolic cylinder function with order parameter $0$. 
 
+\paragraph{Saddle point approximation.}
 In the $\beta\to \infty$ limit, we can apply the saddle point approximation. The (complex) saddle points are parametrized by an integer $n \in \mathbb{Z}$ and satisfy
 \begin{equation}
   b \phi_{\star, n} = \begin{cases}
@@ -316,15 +338,19 @@ The second condition arises from the variational principle to be well defined. O
 \end{equation}
 As it is clear, the aforementionned saddles are solutions of the minisuperspace equation of motions but not of the full Liouville equation of motions. We shall therefore refer to them as ``fake'' saddles. Note also that the loop determinant factor we wrote above only contains fluctuations of the zero-mode properly speaking and not of the full fluctuations of the minisuperspace. The latter should be expressed in terms of the functional determinant of the minisuperspace fluctuation operator which is 
 \begin{equation}
-  \mathcal{D}_{\rm mini} = -\partial_\tau^2 + (2\pi b N_{\rm disc})^2 \,, \quad N_{\rm disc} := - \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \sqrt{\pi \mu}}
+  \mathcal{D}_{\rm mini} = -\partial_\tau^2 + (2\pi b P_{\rm sad})^2 \,, \quad P_{\rm sad} := - \frac{\mu_b^{(1)}+ \mu_b^{(2)}}{2 \sqrt{\pi \mu}}
 \end{equation}
 We will see latter the convenience of introducing such a quantity. All in all, it is just a harmonic oscillator. The space of solutions is restricted to $2 \pi \beta$ periodic solutions. The eigenvalues are $\lambda _ n = \epsilon^2 + \frac{n^2}{\beta^2},\, n \in \mathbb{Z}$. Hence, the full one loop determinant contribution is the inverse square of the functional determinant which is (the zeta indicated means that we used $\zeta$ function regularization)
 \begin{equation}
-  (\det_{\zeta} D_{\rm mini})^{-1/2} = \frac{1}{2 \sinh(2 \beta \pi^2 b N_{\rm disc})}\,.
+  (\det_{\zeta} D_{\rm mini})^{-1/2} = \frac{1}{2 \sinh(2 \beta \pi^2 b P_{\rm sad})}\,.
 \end{equation}
 This yields finally
 \begin{equation}
-  Z^{\rm 1-loop}_{\rm mini} = \frac{\exp\left(\frac{\pi \beta \left(\mu_b^{(1)}+ \mu_b^{(2)}\right)^2}{2 \mu}\right)}{2 \sinh(2 \beta \pi^2 b N_{\rm disc})}\,.
+  Z^{\rm 1-loop}_{\rm mini} = \frac{\exp\left(\frac{\pi \beta \left(\mu_b^{(1)}+ \mu_b^{(2)}\right)^2}{2 \mu}\right)}{2 \sinh(2 \beta \pi^2 b P_{\rm sad})}\,.
+\end{equation}
+For what follows, it will be interesting to express the $1/\sinh$ in terms of a series finding
+\begin{equation}\label{eq:series_expansion_Saddle}
+  Z^{\rm 1-loop}_{\rm mini} = \sum_{n=0}^{\infty} \exp\left[2\pi t \left(P^{\rm 1-loop}_{n,\rm{mini}}\right)^2 - 2\pi t b^2 (n+1/2)^2 \right]\,, \quad P^{\rm 1-loop}_{n,\rm{mini}} = P_{\rm sad} -(n+1/2)b\,.
 \end{equation}
 In the $b \to 0$ limit, this simply yields
 \begin{equation}\label{eq:z_mimi_1_loop}
@@ -332,6 +358,7 @@ In the $b \to 0$ limit, this simply yields
 \end{equation}
 Hence, in this limit, it reproduces the zero-mode truncated result up to this prefactor $\frac{1}{2\pi \sqrt{2\pi \beta}}$ which will become clear in an instant.
 
+\paragraph{Virasoro Character}
 We introduce the quantity $t = \pi \beta$. The Virasoro character reads
 \begin{equation}
   \chi_P(t) := \rm{Tr}_{\mathcal{R}_P}\left[\exp\left[{-2\pi t}\left(L_0 - \frac{c}{24}\right)\right]\right] = \exp\left(2\pi t\left(P^2 + \frac{1}{24}\right)\right)\sum_{N=0}^{\infty} \pi(N) \exp(-2\pi t N) = \frac{\exp\left(2\pi t P^2\right)}{\eta(it)}\,,
@@ -565,7 +592,7 @@ one obtains in this case the open channel decomposition
   \Delta Z_{L, \text{special}}^{P_1,P_2} = \int^{\infty}_{0} \rm{d}p' \chi_{i p'}\left(t\right) \Delta \rho_{P_1,P_2}(p') + \sum_{e_1 = \pm, e_2 = \pm} \sum_{m,n \geq 0}  \chi_{i p^{e_1,e_2}_{n,m}}(t) - \sum_{e_1 = \pm, e_2 = \pm} \sum_{m,n \geq 0}  \chi_{i p^{e_1,e_2;0}_{n,m}}(t)\,,
 \end{equation}
 revealing a discrete set of open states. The sum has to be restricted to values such that $\epsilon > \Im(p^{e_1,e_2}_{n,m})>0$ as we choose $\epsilon >0$. The discreteness of the sum incites to interpret such contributions as sum of $ZZ-FZZT$ branes with special momenta given by $p^{e_1,e_2}_{n,m}$. Precisely,
-\begin{equation}
+\begin{equation}\label{eq:special_case_discrete}
   \Delta Z_{L, \text{special}}^{P_1,P_2} = \Delta Z_{L, \text{continuous}}^{P_1,P_2} + \sum_{e_1 = \pm, e_2 = \pm} \sum_{m,n \geq 0} \Delta Z_{L}^{ZZ (1,1),\,FZZT(i p^{e_1,e_2}_{n,m})}\,.
 \end{equation}
 What is the counter part of this from the minisuperspace/zero-mode perspective? To answer this, we look at the $b \to 0$ limit again. Using the branch expansion ~\eqref{eq:branch_expansion}, one obtains $P_i >0$ and thus only $e_1 = + = e_2$ can contribute. In addition, we also obtain
@@ -574,29 +601,49 @@ What is the counter part of this from the minisuperspace/zero-mode perspective? 
 \end{equation}
 Only the $m=0$ term can contribute provided $\Re\left(\frac{\mu_b^{(1)}+\mu_b^{(2)}}{2\sqrt{\pi \mu}}\right)<0$. We thus consider the case $\mu_b^{(1)}+ \mu_b^{(2)}<0$. We discard the contribution from the reference from the time being. We can write the discrete part of the annulus partition function as an integral in the $b \to 0$ limit. The terms contributing to the sum are those for which 
 \begin{equation}
-  n < \frac{N_{\rm disc}}{b} - \frac{1}{2} + \mathcal{O}(b)\,,\quad  N_{\rm disc}:= -\frac{\mu_b^{(1)}+\mu_b^{(2)}}{2\sqrt{\pi \mu}}\,.
+  n < \frac{P_{\rm sad}}{b} - \frac{1}{2} + \mathcal{O}(b)\,,\quad  P_{\rm sad}:= -\frac{\mu_b^{(1)}+\mu_b^{(2)}}{2\sqrt{\pi \mu}}\,.
 \end{equation}
-We introduce
+If we compare with~\eqref{eq:series_expansion_Saddle}, we see that the discrete spectrum is precisely the one appearing in the minisuperspace partition function (except for the Dedekind eta function accounting for the vacuum energy and the descendants). Indeed, one has
 \begin{equation}
-  p_n:=  i\left[N_{\rm disc} - \left(n+\frac{1}{2}\right)b\right]\,.
+  p^{+ + }_{n,0} = -i P_{n,\rm{mini}}^{\rm 1-loop} + \mathcal{O}(b^2)\,.
 \end{equation}
-In the $t \to \infty$ limit, the sum of characters is dominated by the lowest positive $-p^2_n$ which corresponds to selecting only $p_0$. Let's call the discrete contribution to the partition function as $\mathcal{Z}_{\rm L,\, disc}$. In this limit,
+
+Observe in particular that the functional determinant yield the contribution of all the the highest weight for each character.
+
+In the $t \to \infty$ limit, the sum of characters is dominated by the highest positive $P^2_n$ which corresponds to selecting only $P_0$. Let's call the discrete contribution to the partition function as $\mathcal{Z}_{\rm L,\, disc}$. In this limit,
 \begin{equation}\label{eq:directly_vacuum_proj}
-  \mathcal{Z}_{\rm L,\, disc} \underset{t \to \infty}{\sim} \frac{\exp(-2\pi t p^2_0)}{\eta(it)}\,.
+  \mathcal{Z}_{\rm L,\, disc} \underset{t \to \infty}{\sim} \frac{\exp(2\pi t P^2_0)}{\eta(it)}\,.
 \end{equation} 
 Instead of taking the $t \to \infty$ limit first, we rewrite the Riemann sum as an integral finding in the $b \to 0 $ limit
 \begin{equation}
-  \mathcal{Z}_{\rm L,\, disc} \underset{b \to 0}{\sim} \frac{1}{b}\int_{0}^{N_{\rm disc}}\rm{d} P \chi_P(t) = \frac{1}{2b\sqrt{2t} \eta(it)}\text{erfi}(\sqrt{2\pi t}N_{\rm disc})\,.
+  \mathcal{Z}_{\rm L,\, disc} \underset{b \to 0}{\sim} \frac{1}{b}\int_{0}^{P_{\rm sad}}\rm{d} P \chi_P(t) = \frac{1}{2b\sqrt{2t} \eta(it)}\text{erfi}(\sqrt{2\pi t}P_{\rm sad})\,.
 \end{equation}
 Subsequently, taking the $t \to \infty$ limit, one obtains
 \begin{equation}
-  \underset{t \to \infty}{\lim} \sum_{n=0}^{N_{\rm disc}/b} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)}  = \frac{\exp(2\pi t N_{\rm disc})}{4 \pi b t \eta(it)}\,.
+  \underset{t \to \infty}{\lim} \sum_{n=0}^{P_{\rm sad}/b} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)}  = \frac{\exp(2\pi t P_{\rm sad})}{4 \pi b t \eta(it)}\,.
 \end{equation}
 Thus, we have the equality, matching with~\eqref{eq:z_mimi_1_loop}
 \begin{equation}
-  \underset{t \to \infty}{\lim } \,\underset{b \to 0}{\lim } \,\frac{Z_{\rm mini}^{\rm 1-loop}}{\sum_{n=0}^{N_{\rm disc}/b} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)}} = 1\,.
+  \underset{t \to \infty}{\lim } \,\underset{b \to 0}{\lim } \,\frac{Z_{\rm mini}^{\rm 1-loop}}{\sum_{n=0}^{P_{\rm sad}/b} Z_{L}^{ZZ (1,1),\,FZZT(i p_n)}} = 1\,.
 \end{equation}
-The order of limit matter: if we first take the zero-temperature limit, this will project onto the vacuum and kill the contribution from the other characters recovering~\eqref{eq:directly_vacuum_proj}.
+The order of limit matters: if we first take the zero-temperature limit, this will project onto the vacuum and kill the contribution from the other characters recovering~\eqref{eq:directly_vacuum_proj}.
+\paragraph{The Timelike case.} In this case, there only exists one regime. Also, we will not assume the FZZ relation to be satisfied. What we would ultimately like to check is if the future bootstrap relation is in agreement with the semiclassical analysis. Nevertheless, inspired by the spacelike case, we shall consider that the boundary conditions are heavy in the particular $b \to 0$ limit. That is, Let
+\begin{equation}
+  \hat{P}_{\sigma_i} := \frac{\eta_i(\hat{b})}{\hat{b}}\,, \quad \eta_i(b) = c + \mathcal{O}(b)\,.
+\end{equation}
+The partition function takes the form
+\begin{equation}
+  \mathcal{Z}_L^{\hat{P}_{\sigma_1}, \hat{P}_{\sigma_2}} = \int_{i \mathbb{R}+ \epsilon} \frac{\rm{d}\hat{P}_c}{i} R_0(\hat{P}_c|\hat{P}_{\sigma_1})R_0(\hat{P}_c|\hat{P}_{\sigma_2})\rho_0^{(i \hat{b})}(\hat{P}_c)\chi_{\hat{P}_c}(1/t)\,.
+\end{equation}
+With the CFT data~\eqref{eq:Normalizations_timelike}, this can be organized as the open-string expansion in the form
+\begin{equation}
+   \mathcal{Z}_L^{\hat{P}_{\sigma_1}, \hat{P}_{\sigma_2}} = \sum_{\substack{e_1 = \pm,\, e_2 = \pm \\ r,s \geq 0\, \rm{odd}}} \chi_{\hat{P}^{e_1,e_2}_{(r,s)}}(t)\,,
+\end{equation}
+where $\hat{P}^{e_1,e_2}_{(r,s)} = e_1 \hat{P}_{\sigma_1} + e_2 \hat{P}_{\sigma_2} +  \hat{P}_{r,-s}$ and $\hat{P}_{r,s} = i\frac{r\hat{b}-s\hat{b}^{-1}}{2}$ correspond to the $r,s$ degenerate momenta. This ressembles the discrete spectrum part in the spacelike special case~\eqref{eq:special_case_discrete} except that there is no restriction on the values of $r,s, e_1, e_2$. In fact, the four sectors contribute. \PG{Is there four saddles contributing? An infinite number of them?} Fix $s$ to be odd and fix $e_1,e_2$. The sum over $r$ can be rewritten as a Riemann sum in the $b \to 0$ limit. In this limit, we have
+\begin{equation}
+  \mathcal{Z}_L^{\hat{P}_{\sigma_1}, \hat{P}_{\sigma_2}} \underset{b \to 0}{\sim} \frac{1}{b}\sum_{\substack{e_1 = \pm,\, e_2 = \pm \\ s \geq 0\, \rm{odd}}} \int_{0}^{\infty}\rm{d}P \chi_{e_1 \hat{P_{\sigma_1}} + e_2 \hat{P_{\sigma_2}} + \frac{is}{2}b^{-1} + P}(t)\,.
+\end{equation}
+
 \paragraph{Remarks.}
 \begin{itemize}
   \item In changing coordinate from $\phi_0$ to $t$ or $\tilde{t}$, one has to pick a branch of the logarithm. We shall therefore require that the contour of integration $\mathcal{C}_{\tilde{t}}$ is such that the integrand is single valued. Choosing the principal branch of the logarithm, this requires that the contour $\mathcal{C}_{\tilde{t}}$ does not cross the lines of negative $\tilde{t}$. For the genus $0$, the contour in $t$ should not cross the lines of negative $t/4\pi \mu$.
