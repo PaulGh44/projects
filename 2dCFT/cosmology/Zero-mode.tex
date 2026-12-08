@@ -206,7 +206,7 @@ Ghent University, \\ Krijgslaan, 281-S9, 9000 Gent, Belgium}
 \maketitle
 \flushbottom
 
-Cite: \cite{Despontin:2026lvh,Anninos:2025fer,Anninos:2024iwf,Anninos:2021ene,Harlow_2011,Usciati_2026,Fredenhagen:2003ut,strominger2002openstringcreationsbranes,Gutperle_2003,Schomerus:2003vv,Betzios:2026zxj}
+Cite: \cite{Despontin:2026lvh,Anninos:2025fer,Anninos:2024iwf,Anninos:2021ene,Harlow_2011,Usciati_2026,Fredenhagen:2003ut,strominger2002openstringcreationsbranes,Gutperle_2003,Schomerus:2003vv,Betzios:2026zxj,Dorn_2007}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Notations}
 We use the following notations
@@ -644,6 +644,85 @@ where $\hat{P}^{e_1,e_2}_{(r,s)} = e_1 \hat{P}_{\sigma_1} + e_2 \hat{P}_{\sigma_
   \mathcal{Z}_L^{\hat{P}_{\sigma_1}, \hat{P}_{\sigma_2}} \underset{b \to 0}{\sim} \frac{1}{b}\sum_{\substack{e_1 = \pm,\, e_2 = \pm \\ s \geq 0\, \rm{odd}}} \int_{0}^{\infty}\rm{d}P \chi_{e_1 \hat{P_{\sigma_1}} + e_2 \hat{P_{\sigma_2}} + \frac{is}{2}b^{-1} + P}(t)\,.
 \end{equation}
 
+\paragraph{Minisuperspace solitons/static saddles}
+On the annulus, we look for a static solution/soliton $\phi(\tau,\sigma) = \phi(\sigma)$. Classically, they represent open-string streching between the two branes which are undeformed uunder time evolution. Recall the equations of motion on the annulus
+\begin{equation}
+\begin{aligned}
+    \partial_{\sigma}^2 \phi &= 4 \pi \mu b e^{2b \phi}\,, \\
+    \partial_{\sigma} \phi|_{\sigma=0} &= 2 \pi b \mu_b^{(1)} e^{b \phi(0)}\,, \quad \partial_{\sigma} \phi|_{\sigma=1} = - 2 \pi b \mu_b^{(2)} e^{b \phi(1)}\,.
+\end{aligned}
+\end{equation}
+The equation is easily integrated out by introducing the variable $u(\sigma) = e^{-b \phi(\sigma)}$ for which the equation of motion is simply a harmonic oscillator 
+\begin{equation}
+\begin{aligned}
+  \partial_\sigma^2 u - k_0^2 u &=0\,, \quad \left(\partial_\sigma u\right)^2 = k_0^2 u^2 + 4 \pi \mu b^2\,, \\
+  \partial_\sigma u|_{\sigma=0} &= - 2 \pi b \mu_b^{(1)}\,, \quad \partial_\sigma u|_{\sigma=1} = 2 \pi b \mu_b^{(2)}\,.
+\end{aligned}
+\end{equation}
+The general solution is given by
+\begin{equation}
+  u(\sigma) = A \sinh(k_0 \sigma + \delta)\,.
+\end{equation}
+The first integral of motion fixes $A$ in terms of $k_0$, precisely $A = \frac{2 b \sqrt{\pi \mu}}{k_0}$. The boundary conditions fix $\delta$ and $k_0$ in terms of the boundary cosmological constants. One finds
+\begin{equation}
+  \cosh(\delta) = - b \sqrt{\frac{\pi}{\mu}}\mu_b^{(1)}\,, \quad \cosh(k_0 + \delta) = b \sqrt{\frac{\pi}{\mu}}\mu_b^{(2)}\,.
+\end{equation}
+Introducing $P_{\sigma_i}$ such that $\cos(2\pi b P^{\rm cl}_{\sigma_i}) = b \sqrt{\frac{\pi}{\mu}} \mu_b^{(i)}$, we can express the boundary conditions in terms of these parameters. Precisely, one finds
+\begin{equation}
+  \delta = \pm 2\pi b i P^{\rm cl}_{\sigma_1} + (2\mathbb{Z}+1)\pi i\,, \quad ik_0 = \pm 2\pi b  P_{\sigma_1} \pm 2\pi b  P^{\rm cl}_{\sigma_2} +  \pi (2 \mathbb{Z} + 1)\,.
+\end{equation}
+Note that the moduli space of solitons is parametrized by $\delta,k_0$ and is invariant under the transformation $\delta \to -\delta$ and $k_0 \to -k_0$. We can thus restrict to positive odd integer values and write
+\begin{equation}
+  i k_0 = 2\pi b \left( \pm P^{\rm cl}_{\sigma_1} \pm P^{\rm cl}_{\sigma_2} - \frac{s}{2b}\right)\,, \quad s > 0\, \text{odd} \,.
+\end{equation}
+To evaluate the on-shell action, we can use the equation of motion to note that 
+\begin{equation}
+  \frac{\mathcal{S}^{\rm on-shell}_L}{2 \pi \beta} = \frac{k_0^2}{4 \pi b^2}\,.
+\end{equation}
+Introducting $P^{e_1,e_2}_{\rm cl, s} = e_1 P^{\rm cl}_{\sigma_1} + e_2 P^{\rm cl}_{\sigma_2} - \frac{s}{2b} = e_1 P^{\rm cl}_{\sigma_1} + e_2 P^{\rm cl}_{\sigma_2} + \frac{i s}{2\hat{b}}$, the on-shell action is easily expressed as $\mathcal{S}^{\rm on-shell}_L = -2 \pi t \left(P^{e_1,e_2}_{\rm cl, s}\right)^2$. Expresing the annulus as a sum over the solitions, and neglecting for now the one-loop determinant, we obtain
+\begin{equation}
+  \mathcal{Z}^{\rm tree}_L = \sum_{\substack{e_1 = \pm, e_2 = \pm \\ s > 0\, \rm{odd}}} n^{s}_{e_1,e_2}\exp\left[2 \pi t \left(P^{e_1,e_2}_{\rm cl, s}\right)^2\right]\,.
+\end{equation}
+By comparing to the bootstrap result, we can identify the solitons with the discrete spectrum of the annulus partition function. The intersection numbers $n^{s}_{e_1,e_2}$ are the multiplicities of the representations in the open-string channel. The bootstrap result suggests that they are all equal to one. We will check this statement using Picard-Lefschetz theory next.
+\paragraph{One-loop determinant.} Let a soliton configuration denoted by $\phi^s_{e_1,e_2}(\sigma)$. We look for a fluctuation $\phi(\sigma) = \phi^s_{e_1,e_2}(\sigma) + \varphi(\tau,\sigma)$ and expand at quadratic order finding
+\begin{equation}
+\begin{aligned}
+  \mathcal{S}_L^{(2)}
+  &=
+  \frac{1}{4 \pi}\int^{2 \pi \beta}_{0}\int_0^1 \mathrm{d}\sigma \mathrm{d}\tau
+  \left[(\partial_\tau \varphi)^2
+    (\partial_\sigma \varphi)^2
+    +8\pi\mu b^2 e^{2b\phi^s_{e_1,e_2}(\sigma)}\varphi^2
+  \right]\\
+  &+\frac{b^2}{2}\int_0^{2\pi \beta}\mathrm{d}\tau
+  \left[
+    \mu_b^{(1)}\varphi^2 e^{b\phi^s_{e_1,e_2}(0)}\big|_{\sigma=0}
+    +\mu_b^{(2)}\varphi^2 e^{b\phi^s_{e_1,e_2}(1)}\big|_{\sigma=1}
+  \right].
+\end{aligned}
+\end{equation}
+The functional one-loop operator is then given by
+\begin{equation}
+  \mathcal{D}_{\rm 1 loop} = -\partial_\tau^2-\partial_\sigma^2 + 8 \pi \mu b^2 e^{2b\phi^s_{e_1,e_2}(\sigma)} = -\partial_\tau^2-\partial_\sigma^2 + \frac{2k_0^2}{\sinh^2(k_0 \sigma + \delta)}\,.
+\end{equation}
+With $\tilde{\sigma} = k_0 \sigma + \delta$ and absorbing the factor of $k_0^2$ the eigenvalue problem reads simply
+\begin{equation}
+\begin{aligned}
+    \left(-\partial_\tau^2-\partial_{\tilde{\sigma}}^2 + \frac{2}{\sinh^2(\tilde{\sigma})}\right) f_{\lambda}(\tau,\tilde{\sigma}) &= \lambda f_{\lambda}(\tau,\tilde{\sigma})\,, \\
+    \left(\partial_{\tilde{\sigma}} + \coth(\tilde{\sigma})\right)f_{\lambda}(\tau,\tilde{\sigma})|_{\tilde{\sigma} = \delta, k_0 + \delta} &= 0\,.
+\end{aligned}
+\end{equation}
+Writting $f_{\lambda}(\tau,\tilde{\sigma}) = e^{\frac{i m}{\beta}}h_\lambda(\tilde{\sigma})$ with $m \in \mathbb{Z}$, we obtain the eigevalue problem
+\begin{equation}
+\begin{aligned}
+    \left(\frac{m^2}{\beta^2}-\partial_{\tilde{\sigma}}^2 + \frac{2}{\sinh^2(\tilde{\sigma})}\right) h_{\lambda}(\tilde{\sigma}) &= \lambda h_{\lambda}(\tilde{\sigma})\,, \\
+    \left(\partial_{\tilde{\sigma}} + \coth(\tilde{\sigma})\right)h_{\lambda}(\tilde{\sigma})|_{\tilde{\sigma} = \delta, k_0 + \delta} &= 0\,.
+\end{aligned}
+\end{equation}
+For each $m \in \mathbb{Z}$, this operator together with the boundary conditions is barely isospectral to the Laplancian operator on the interval $[0,1]$ with Dirichlet boundary conditions. This can be seen by performing a Darboux transformation. Denoting the Laplacian on $S^1_{2 \pi \beta} \times [0,1]$ with Dirichlet boundary conditions on $[0,1]$ as $\Delta_{D,\beta}$, we have precisely
+\begin{equation}
+  \text{Spec}(\mathcal{D}_{\rm 1 loop}) = \text{Spec}(\Delta_{D,\beta}) \sqcup \text{Spec}\{-\partial_\tau^2-k_0^2\}\,.
+\end{equation}
 \paragraph{Remarks.}
 \begin{itemize}
   \item In changing coordinate from $\phi_0$ to $t$ or $\tilde{t}$, one has to pick a branch of the logarithm. We shall therefore require that the contour of integration $\mathcal{C}_{\tilde{t}}$ is such that the integrand is single valued. Choosing the principal branch of the logarithm, this requires that the contour $\mathcal{C}_{\tilde{t}}$ does not cross the lines of negative $\tilde{t}$. For the genus $0$, the contour in $t$ should not cross the lines of negative $t/4\pi \mu$.
