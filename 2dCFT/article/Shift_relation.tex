@@ -323,7 +323,110 @@ After a bit of work, one derives
     &+ \frac{C_{P,P_{\braket{2,1}},P-\frac{ b }{2}}}{B(P-\frac{b}{2})} U(P-\frac{b}{2}|\sigma)\frac{\Gamma(1+2bP)\Gamma(-1-2b^2)}{\Gamma(-b^2)\Gamma\left(2b\left(P-\frac{b}{2}\right)\right)}\,.
   \end{aligned}
 \end{equation}
-\PG{This equation is normalization invariant both correct for spacelike and timelike upon replacing the correct structure constants!}
+This equation is valid in both spacelike and Timelike in principle. Since, in timelike, there might be some subtleties regarding the difference between the limit of a bulk momentum going to a degenerate momentum and the OPE with the degenrate field, we will make it more precise and specify that this equation is valid for the degenerate fields and thus label for instance $R(P_{\braket{2,1}};P_{\braket{1,1}}|\sigma) := R(V^{d}_{\braket{2,1}}; V^{d}_{\braket{1,1}}|\sigma)$. The previous equation becomes
+\begin{equation}\label{eq:general_shift_relation_new_notation}
+  \begin{aligned}
+    &\frac{R(V^{d}_{\braket{2,1}}; V^{d}_{\braket{1,1}}|\sigma)}{S_{V^{d}_{\braket{1,1}}}^{\sigma \sigma}}U(P|\sigma) =\frac{C_{P,V^{d}_{\braket{2,1}},P+\frac{ b }{2}}}{B(P+\frac{b}{2})} U(P+\frac{b}{2}|\sigma)\frac{\Gamma(1-2bP)\Gamma(-1-2b^2)}{\Gamma(-b^2)\Gamma\left(-2b\left(P+\frac{b}{2}\right)\right)} \\
+    &+ \frac{C_{P,V^{d}_{\braket{2,1}},P-\frac{ b }{2}}}{B(P-\frac{b}{2})} U(P-\frac{b}{2}|\sigma)\frac{\Gamma(1+2bP)\Gamma(-1-2b^2)}{\Gamma(-b^2)\Gamma\left(2b\left(P-\frac{b}{2}\right)\right)}\,.
+  \end{aligned}
+\end{equation}
+\paragraph{The spacelike case.} Using the normalization of our paper, this is easily seen that both the RHS and the LHS do have a pole. On the RHS, it arises inside the structure constants while in the LHS, it arises in the boundary two point function $S_{V^{d}_{\braket{1,1}}}^{\sigma \sigma}$. We thus compute the residues of the prefactor $f_\pm(P)$ in front of the disk one point function finding
+\begin{equation}
+  f_\pm(P) = - \frac{1}{4 \pi \cos(\pi b^2)}\frac{\rho_0^{(b)}(P=\pm \frac{b}{2})}{\rho^{(b)}_0(P)}
+\end{equation}
+Thus, the equation becomes
+\begin{equation}\label{eq:general_shift_relation_new_notation_spacelike}
+\begin{aligned}
+  \lambda^S_{\sigma} \left[ \rho^{(b)}_0(P) U(P|\sigma)\right] &=\left[ \rho^{(b)}_0(P+ \frac{b}{2})U(P+\frac{b}{2}|\sigma)\right] + \left[ \rho^{(b)}_0(P - \frac{b}{2})U(P-\frac{b}{2}|\sigma)\right]\,, \\
+\lambda^S_{\sigma} &:= -4 \pi \cos(\pi b^2)\underset{\epsilon \to 0}{\lim} \text{Res}_{P_{\beta} = P_{\braket{1,1}}+ 2\epsilon}\frac{R(P_{\braket{2,1}} + \epsilon;P_{\beta}|\sigma)}{S_{P_{\beta}}^{\sigma \sigma}}
+\end{aligned}
+\end{equation}
+Call $W(P) := \rho^{(b)}_0(P) U(P|\sigma)$. One immediatly finds
+\begin{equation}
+  \lambda^{S}_{\sigma} W(P) = W(P+\frac{b}{2}) + W(P-\frac{b}{2})\,.
+\end{equation}
+We can solve by Fourier transform with $W(P) = e^{4 \pi i P_{\sigma} P}$, obtaining the characteristic equation $2\cos(2 \pi P_{\sigma} b) = \lambda^S_{\sigma}$. One can check that this is indeed what one finds by computing the residues using the bulk to boundary OPE data expression of our paper. Both $\pm P_{\sigma}$ are solutions of the characteristic equation. For spacelike, we shall select the solution which is even definitely because the bulk 3 point function is even in $P$ and we expect that the reflection between the two different Verma modules hold at the operator level. Hence, we select the solution $W(P) = \cos(4 \pi P_{\sigma} P)$ and thus
+\begin{equation}
+  U(P|\sigma) = \mathcal{N}\frac{\cos(4 \pi P_{\sigma} P)}{\rho^{(b)}_0(P)}\,.
+\end{equation}
+\paragraph{The timelike case.} Already, there seems to be an ambiguity in the Timelike case. Indeed, it is not clear what is the value of the bulk 3 point structure if we insert a degenerate field. We will assume that the 3 point function involving a degenerate can be obtained from the imaginary DOZZ formula by taking the limit of the bulk momentum going to a degenerate value. \PG{This equation should be the one obtained from the 2 punctured disk for generic momenta by taking a limit to the degenerate momentum. In this limiting case, the Timelike DOZZ formula develops a pole and one has to pick out the residues and things should work to reproduce the shift relation (but I did not check it)}. Note that in such a case, there is no problem of poles in~\eqref{eq:general_shift_relation_new_notation}. Performing the same calculation as before, one finds that this time the prefactors are given by
+\begin{equation}
+  \hat{f}_{\pm}(P) = \frac{\pi(1-\hat{b}^4)}{4\hat{b}(1-2\hat{b}^2)}\left(1 \pm\frac{i \hat{b}}{2P}\right)\,.
+\end{equation}
+Multiplying by $\hat{P}$ on both sides and defining 
+\begin{equation}
+  \lambda_\sigma^{T} := \frac{4\hat{b}(1-2\hat{b}^2)}{\pi(1-\hat{b}^4)} \frac{R(V^{d}_{\braket{2,1}}; V^{d}_{\braket{1,1}}|\sigma)}{S_{V^{d}_{\braket{1,1}}}^{\sigma \sigma}}\,,
+\end{equation}
+one obtains the following shift equation
+\begin{equation}\label{eq:general_shift_relation_new_notation_timelike}
+\begin{aligned}
+  \lambda^T_{\sigma} \left[ \hat{P} U(\hat{P}|\sigma)\right] &=\left[ \left(\hat{P}+ \frac{b}{2}\right)U(\hat{P}+\frac{b}{2}|\sigma)\right] + \left[ \left(\hat{P} - \frac{b}{2}\right)U(\hat{P}-\frac{b}{2}|\sigma)\right]\,, \\
+\end{aligned}
+\end{equation}
+This can easily been solved by Fourier transform. Providing we choose the cosine solution, this yields
+\begin{equation}
+  U(\hat{P}|\sigma) = \mathcal{N} \frac{\cos(4 \pi \hat{P}_\sigma \hat{P})}{\hat{P}}\,, \quad \lambda^T_{\sigma} = 2 \cos(2 \pi \hat{P}_\sigma b) = 2 \cosh(2 \pi \hat{P}_\sigma \hat{b})
+\end{equation}
+In principle, one can can check that the value of $\lambda^T_{\sigma}$ can be obtained from the bulk-boundary CFT data evaluated at the corresponding degenerate values. But, again, there is a caveat. It is not clear if this CFT data can be obtained by the limit of the bulk-boundary structure constants at the degenerate values. And, indeed, it's not the case! If one plugs in the expression of bulk-boundary structure constants evaluated at the degenrate values, this does not yield the correct answer for $\lambda^T_{\sigma}$. This is a subtlety of the timelike case.
+\paragraph{From the Coulomb gas. The spacelike case.} \PG{This is essentially a review of the argument presented in https://arxiv.org/pdf/hep-th/0104158.} From a generic correlator with a certain number of bulk insertions parametrized by $\alpha_i$, a certain number of boundary operators $\beta_i$ on the 2D Riemann surface of euler characteristic $\chi$, the KPZ scaling relation shows that the correlator will exhibit a dependance on $\mu^{s}$ with
+\begin{equation}\label{eq:s_boundary}
+  s := \frac{Q \chi - 2\sum \alpha_i - \sum \beta_i}{2b}\,.
+\end{equation}
+In particular, this is a non-analytic function of $\mu$ which indicates that perturbation theory with respect to that variable cannot lead to a convergent series expansion.
+
+We are interested in computing the disk 1 point function of a bulk operator $V_{\alpha}$. The background charge has the effect of introducting the zero-mode exponential term $e^{- Q \chi \phi_0} = e^{- Q\phi_0}$. Together with the disk point function insertion, the leading asymptotic behaviour in the region $\phi_0 \to -\infty$ is $e^{-2sb\phi_0}$ and converges iff $\Re(s) < 0$. On the other hand, when $\Re(s) > 0$, a divergence appears but we might be able to obtain a meromorphic continuation by regularizing such divergence. This would be possible if we know the measure when $\phi_0 \to -\infty$. 
+
+Observe that when the bulk interaction term and the boundary interaction are turned off, the action is quadratic and corresponds to a free field theory with a background charge $Q$. The crucial observation of the Coulomb gas formalism is to note that in the region where the zero-mode is $\phi_0 \to -\infty$, the interaction terms are switched off and everything can be computed from the free field theory result. More precisely, split the integration over the Liouville into itz zero mode and its fluctuation $\phi = \phi_0 + \bar{\phi}$ such that  $D \phi  = d\phi_0 D\bar{\phi} $ and introducing  $\left[D \bar{\phi}\right]_{\mu, \mu_b,\phi_0}:= D\bar{\phi} \exp\left(-\mathcal{S}_L[\bar{\phi} + \phi_0, \mu , \mu_b],\right) $, we expect
+\begin{equation}
+  \left[D \bar{\phi}\right]_{\mu, \mu_b,\phi_0} \underset{\phi_0 \to -\infty}{\sim} e^{-Q \phi_0}\left[D \bar{\phi}\right]_{F,Q}\sum_{n,m}\frac{(-\mu)^n e^{2bn\phi_0}(-\mu_b)^{m}e^{bm\phi_0}}{n! m!}\left(\int \rm{d}^2 w\, e^{2b\bar{\phi}(w,\bar{w})}\right)^n \left(\int \rm{d}x \,e^{b\bar{\phi}(x)}\right)^m \,,
+\end{equation}
+where $\left[D \bar{\phi}\right]_{F,Q}$ denotes the free field with background charge $Q$ for the fluctuating field $\bar{\phi}$. However, it is too much to demand that eveything can be computed in the free field theory and then sum all the terms. Note that there is no sense in which $\mu$ is small since one can freely shift $\phi_0$ to effectively make $\mu$ smaller (providing the contour for the zero-mode measure is invariant). We can regularize the integral by striping off the divergence at $\phi_0 = -\infty$ divergence leading to the regularize version of the disk one point function
+\begin{equation}
+\begin{aligned}
+    \braket{V_{\alpha}(z,\bar{z})} &= \underset{q_0 \to -\infty}{\lim} \Bigg[\int^{+\infty}_{q_0} \rm{d} \phi_0 e^{-2bs\phi_0} \int   \left[D \bar{\phi}\right]_{\mu, \mu_b,\phi_0} e^{2 \alpha \bar{phi}}\\
+    -\sum_{n,m} &\frac{(-\mu)^n (-\mu_b)^{m}}{n! m!} \frac{e^{-2b \phi_0(s-n-\frac{m}{2})}}{2b\left(s-n-\frac{m}{2}\right)} \int \left[D \bar{\phi}\right]_{F,Q} e^{2 \alpha \bar{\phi}}\left(\int \rm{d}^2 w\, e^{2b\bar{\phi}(w,\bar{w})}\right)^n \left(\int \rm{d}x \,e^{b\bar{\phi}(x)}\right)^m\Bigg]\,.
+\end{aligned}
+\end{equation}
+Poles wrt the variable $s$ are explicitly exhibited and can be computed exactly. The coulomb gas thus computes residues of the correlator
+\begin{equation}
+\begin{aligned}
+    \text{Res}_{s \in 2\mathbb{N}}\braket{V_{\alpha}(z,\bar{z})} &= \sum_{n,m} \frac{(-\mu)^n (-\mu_b)^{m}}{n! m!} I_{n,m}\,, \\
+    I_{n,m}(s) &= \braket{e^{2 \alpha \bar{\phi}}\left(\int \rm{d}^2 w\, e^{2b\bar{\phi}(w,\bar{w})}\right)^n \left(\int \rm{d}x \,e^{b\bar{\phi}(x)}\right)^m}_{F,Q}\,.
+\end{aligned}
+\end{equation}
+The correlator $I_{n,m}$ can be explicitly computed using Wick's theorem and afterwards, the sum can be performed (this is done in the FZZ paper or in Giribet's paper for instance). Next, we will review the argument fo Goulian and Li (see https://journals.aps.org/prl/pdf/10.1103/PhysRevLett.66.2051).
+\paragraph{Bulk theory: spacelike case/ Goulian and Li argument.} We keep the same notations as before. On the sphere, $\chi=2$ so
+\begin{equation}
+  s = \frac{Q\chi - 2 \sum_{\alpha_i}}{2b} = \frac{Q- \sum \alpha_i}{b}\,.
+\end{equation}
+We again split the integration into zero-mode + fluctuations. Denoting $A[\bar{\phi}] = \int \rm{d}^2z e^{2 b \bar{\phi}}$, we have
+\begin{equation}
+  \langle \prod V_{\alpha_i}(z, \bar{z}) \rangle = \int^{+\infty}_{-\infty} \rm{d} \phi_0 \int D \bar{\phi} \,e^{-2bs\phi_0}\exp\left(-\mathcal{S}_L(\bar{\phi}, \mu =0)\right) \exp\left(-\mu e^{2b\phi_0} A[\bar{\phi}]\right) \prod e^{2\alpha \bar{\phi}}\,.
+\end{equation}
+We would like to perform the $\phi_0$ integral first
+\begin{equation}
+  \int_{-\infty}^{+\infty} \rm{d} \phi_0 \,e^{-2b\phi_0} \exp(-\mu A[\bar{\phi}]e^{2 b\phi_0})\,.
+\end{equation}
+$\mu A >0$ for real configurations $\bar{\phi}$. Hence, there is never a problem at $\phi_0 \to +\infty$. If s is negative, the $\phi_0$ integral is absolutely convergent and can be performed in terms of the Gamma function finding
+\begin{equation}
+  \langle \prod V_{\alpha_i}(z, \bar{z}) \rangle = \frac{\mu^s}{2b} \Gamma(-s) \int D \bar{\phi} \,\exp\left(-\mathcal{S}_L(\bar{\phi}, \mu =0)\right) \prod e^{2\alpha_i \bar{\phi}} \left(\int \rm{d}^2 w \,e^{2 b \bar{\phi}}\right)^s\,.
+\end{equation}
+The appearance of the Gamma function gives a natural way to meromorphically continued the correlator to positive $s$ values. The remaining integral is a free field correlator. However, we can't use Wick theorem unless $s$ is an integer. But, precisely at this point the Gamma function hits a pole. Hence, one can compute the residue of the n point function on the sphere providing $s$ is an integer. Note also the appearance of $\mu^s$ which was expected from the KPZ shift argument. Note that the integral over the zero-mode can be written as: something independant of $\bar{\phi}$ times $A[\bar{\phi}]^s$. As we shall see next, it is not possible to achieve such a thing with a boundary term. Indeed, including now boundary insertions and defining $s$ as in~\eqref{eq:s_boundary}, we now obtain the zero-mode integral
+\begin{equation}
+  \mathcal{I}_{\text{zero-mode}}(s,\bar{\phi}) = \int^{+\infty}_{-\infty} \rm{d} \phi_0 e^{-2b s\phi_0} \exp(-\mu A[\bar{\phi}] e^{2 b \phi_0}) \exp(-\mu_b \ell[\bar{\phi}] e^{b \phi_0})\,, \quad \ell[\bar{\phi}] := \int \rm{d} x e^{b \bar{\phi}}\,.
+\end{equation}
+We will expand now the second exponential in series and integrate terms by terms. Note that we can exchange the series and the integral providing $\Re(s) <0$. We obtain
+\begin{equation}
+  \mathcal{I}_{\text{zero-mode}}(s,\bar{\phi}) = \frac{1}{2b}\sum^{\infty}_{m=0} \frac{(-\mu_b)^{m} \ell[\bar{\phi}]^m}{m!} \mu^{s-m/2}A[\bar{\phi}]^{s-m/2}\Gamma(m/2 -s)\,.
+\end{equation}
+We hope to apply Wick's theorem when $s$ is a positive half-integer. Precisely, at this specific values, there is a pole and the residue is expressed in terms of the following sum
+\begin{equation}
+    \underset{s=m/2}{\operatorname{Res}}\, \mathcal{I}_{\text{zero-mode}}(s,\bar{\phi})
+    = -\frac{1}{2b}
+    \sum_{\substack{k,n\geq 0\\2k+n=m}}
+    \frac{(-\mu)^k(-\mu_b)^n}{k!\,n!}
+    A[\bar{\phi}]^k \ell[\bar{\phi}]^n\,.
+\end{equation}
 \paragraph{Translations to FZZ conventions}
 Recall $\alpha = \frac{Q}{2}+P$. We also introduce the quantity $\kappa(b) :=\frac{\Gamma(-1-2b^2)}{\Gamma(-b^2)} $. In the FZZ paper, we have the following identities derived
 \begin{equation}
@@ -333,6 +436,7 @@ Recall $\alpha = \frac{Q}{2}+P$. We also introduce the quantity $\kappa(b) :=\fr
     D_{P_{\braket{2,1};P_{\braket{1,1}}}}^\sigma &= \frac{R(P_{\braket{2,1}};P_{\braket{1,1}}|\sigma)}{S_{P_{\braket{1,1}}}} = -2\pi\mu_b \kappa(b)\frac{1}{\Gamma(-b^2)} \,.
 \end{aligned}
 \end{equation}
+Again, the value of $\lambda_\sigma^T$ can be in principle derived from the bulk-boundary CFT data evaluated at the corresponding degenerate values. But, again, there is a caveat. It is not clear if this CFT data can be obtained by the limit of the bulk-boundary structure constants at the degenerate values.
 $\kappa(b)$ can thus be factored out from~\eqref{eq:general_shift_relation}. After identifying $R(P;P_{\braket{1,1}}|\sigma)$ with $U(\alpha)$ \PG{Can we do this in Timelike, that is a first question!} and substituting $P$ by $\alpha$, we obtain
 \begin{equation}
   \frac{-2\pi\mu_b}{\Gamma(-b^2)}U(\alpha) = C_{-}(\alpha)\frac{\Gamma(2+b^2-2b\alpha)}{\Gamma(1-2b\alpha)}U(\alpha+\frac{b}{2})+\frac{\Gamma(-b^2+2b\alpha)}{\Gamma(2b\alpha-1-2b^2)}U\left(\alpha-\frac{b}{2}\right)\,.

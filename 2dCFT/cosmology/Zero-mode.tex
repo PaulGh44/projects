@@ -20,6 +20,7 @@
 \usepackage{color}
 \usepackage{stmaryrd}
 \usepackage{tikz}
+\usepackage{braket}
 \usepackage{mathrsfs}
 \usetikzlibrary{arrows.meta,decorations.markings}
 
@@ -93,6 +94,45 @@
 
 \newcommand{\bto}{\bar{\tau}^{\textbf{I}}}
 \newcommand{\btt}{\bar{\tau}^{\textbf{II}}}
+% ---------- notation ----------
+\newcommand{\hb}{\hat b}
+\newcommand{\hP}{\hat P}
+\newcommand{\hc}{\hat c}
+\newcommand{\hh}{\hat h}
+\newcommand{\hQ}{\hat Q}
+\newcommand{\hk}{\hat\kappa}
+\newcommand{\hS}{\widehat S_0}
+\newcommand{\hR}{\widehat R_0}
+\newcommand{\hC}{\widehat C_0}
+\newcommand{\hrho}{\widehat\rho_0}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\G}{\Gamma_{\!H}}
+\newcommand{\mub}{\mu_B}
+\newcommand{\om}{\omega_\ast}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\dS}{\mathrm{dS}_2}
+% ---------- further environments and notation ----------
+\definecolor{fillc}{HTML}{E4ECF3}
+\newtheorem{lemma}{Lemma}
+\newcommand{\hp}{\hat p}
+\newcommand{\hmu}{\hat\mu}
+\newcommand{\ys}{\hp_\ast}
+\newcommand{\Ps}{P_\ast}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\PV}{\operatorname{P.V.}\!\!}
 
 
 
@@ -206,7 +246,7 @@ Ghent University, \\ Krijgslaan, 281-S9, 9000 Gent, Belgium}
 \maketitle
 \flushbottom
 
-Cite: \cite{Despontin:2026lvh,Anninos:2025fer,Anninos:2024iwf,Anninos:2021ene,Harlow_2011,Usciati_2026,Fredenhagen:2003ut,strominger2002openstringcreationsbranes,Gutperle_2003,Schomerus:2003vv,Betzios:2026zxj,Dorn_2007}
+Cite: \cite{Despontin:2026lvh,Anninos:2025fer,Anninos:2024iwf,Anninos:2021ene,Harlow_2011,Usciati_2026,Fredenhagen:2003ut,strominger2002openstringcreationsbranes,Gutperle_2003,Schomerus:2003vv,Betzios:2026zxj,Dorn_2007,TESCHNER_2004,Bender_1999,Bender_1998}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Notations}
 We use the following notations
@@ -424,6 +464,24 @@ This ressembles the expression of the zero-mode integral
 In fact, after a change of variable, it seems that one can identify the flowing closed-momentum $p$ with the Liouville potential $p = t \sqrt{\frac{\mu}{\pi}}e^{b \phi_0}$. Precisely, one obtains
 \begin{equation}
    \, \Delta Z_L^{P_1,P_2} \underset{b \to 0}{\sim} \frac{\Delta\mathcal{Z}^{\text{zero-mode}}_L(\mu,\mu_b^{(i)})}{2 \sqrt{2}\eta(i / t) \pi}\,.
+\end{equation}
+
+\paragraph{Closed-string minisuperspace.}
+We should now discuss a small technical point explain how the prefactor except for the Dedekind $\eta$ function arises. We come back to the closed-string expansion
+\begin{equation}
+    \eta(i/t)Z_{\sigma_1\sigma_2}(t) =- \sqrt{2}\int_{\mathbb{R}- i\epsilon}\dd{\hat{p}}\;\frac{\cosh(4\pi P_{\sigma_1}\hp)\cosh(4\pi P_{\sigma_2}\hp)}{\sin(2\pi\hb\hp)\,\sin(2\pi\hp/\hb)}\;e^{-2\pi\hp^2/t}\,.
+\end{equation}
+Subsequently, taking the $\hat{b}\to 0$ limit, one immediatly obtains
+\begin{equation}
+ \eta(i/ t)\,Z_{\sigma_1\sigma_2}(t)\ \to\ \frac{1}{2\pi\ii\,\hb\sqrt{2}}\int_{\mathbb R-\ii0}\frac{\dd\hp}{\hp}\;e^{-2\pi\hp^2/t-4\pi\ii\ys\hp} 
+\end{equation}
+At the same time, it is also instructive to write the annulus amplitude in terms of Ishibashi states denoted as $|\hP\rangle\!\rangle$ which schematically reads
+\begin{equation}
+    Z_{\sigma_1\sigma_2} = \sum_{|\hP\rangle\!\rangle} e^{-\pi H_{\rm closed}(P)/t} \langle B_{\sigma_1}|\hP\rangle\!\rangle \langle \langle P | B_{\sigma_2}\rangle\,,
+\end{equation}
+As we saw, the $\hat{b} \to 0$ limit projects the Verma modules onto their weight such that the sum over the Ishibashi states effectively becomes a sum over all the states in the Hilbert space up to that Dedeking eta function capturing the effects of the oscillators. Up to the Dedeking eta function, this sum thus becomes an integral over the phase space and the overlap with the Ishibashi states become the boundary contribution
+\begin{equation}
+  \eta(i/t)Z_{\sigma_1\sigma_2} = \int \frac{\rm{d}\phi_0 d \Pi_0}{2\pi} \exp\left(\right)
 \end{equation}
 
 \paragraph{Open-string minisuperspace/the standard case}
